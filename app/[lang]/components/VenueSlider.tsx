@@ -17,10 +17,22 @@ type Venue = {
   outdoor: string;
 };
 
-export function VenueHeader({ label }: { label: string }) {
+export function VenueHeader({
+  label,
+  size = "sm",
+}: {
+  label: string;
+  size?: "sm" | "lg";
+}) {
+  const sizeClass =
+    size === "lg"
+      ? "text-sm md:text-base"
+      : "text-[11px] md:text-xs";
   return (
     <div className="text-center mb-5 md:mb-6">
-      <span className="text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">
+      <span
+        className={`${sizeClass} uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold`}
+      >
         {label}
       </span>
     </div>

@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { useTranslations, useLocale } from "next-intl";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Partners from "../components/Partners";
@@ -26,8 +27,10 @@ const OCC_ICONS = [
 
 export default function EventsPage() {
   const t = useTranslations("Events");
+  const locale = useLocale();
   const items = t.raw("occasions.items") as { title: string; desc: string }[];
-
+  const [eventPhotoIdx, setEventPhotoIdx] = useState(0);
+  const EVENT_INTRO_IMAGES = ["/event/image-2.png", "/event/image-3.png"];
   return (
     <>
       <Header />
@@ -74,14 +77,6 @@ export default function EventsPage() {
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-24 items-center">
               <div className="lg:col-span-6 flex flex-col space-y-6 md:space-y-8">
-                <Reveal variant="down">
-                  <div className="flex items-center gap-4">
-                    <span className="text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">
-                      {t("intro.overline")}
-                    </span>
-                    <span className="w-12 h-px bg-gold" />
-                  </div>
-                </Reveal>
                 <Reveal variant="up" delay={150}>
                   <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight tracking-tight">
                     {t("intro.heading")}
@@ -92,62 +87,43 @@ export default function EventsPage() {
                     {t("intro.text")}
                   </p>
                 </Reveal>
-                <Reveal variant="up" delay={450}>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 pt-6 border-t border-gold">
-                    {[
-                      { l: t("intro.spec1label"), ti: t("intro.spec1title"), d: t("intro.spec1desc") },
-                      { l: t("intro.spec2label"), ti: t("intro.spec2title"), d: t("intro.spec2desc") },
-                    ].map((s) => (
-                      <div key={s.ti} className="space-y-2 group cursor-default">
-                        <span className="text-[10px] uppercase tracking-[0.25em] text-gold block group-hover:text-gold transition-colors duration-300">
-                          {s.l}
-                        </span>
-                        <span className="font-heading uppercase text-xl md:text-2xl text-brand font-normal block">
-                          {s.ti}
-                        </span>
-                        <p className="text-xs text-brand leading-relaxed">{s.d}</p>
-                      </div>
-                    ))}
-                  </div>
-                </Reveal>
-                <Reveal variant="fade" delay={600}>
-                  <div className="pt-2 md:pt-4">
-                    <a
-                      href={RESERVE_TEL}
-                      className="luxe-btn inline-flex items-center justify-center gap-2 bg-brand hover:bg-gold text-cream text-xs uppercase tracking-[0.2em] px-8 py-3.5 rounded-none"
-                    >
-                      <span>{t("intro.cta")}</span>
-                    </a>
-                  </div>
-                </Reveal>
               </div>
 
-              <div className="lg:col-span-6 relative mt-6 lg:mt-0 pb-8 sm:pb-0">
+              <div className="lg:col-span-6 relative mt-6 lg:mt-0">
                 <Reveal variant="right" delay={200} y={40}>
-                  <div className="luxe-img-zoom relative w-full aspect-[4/5] max-h-[560px] lg:max-h-none border border-gold bg-cream rounded-none overflow-hidden group">
-                    <Image
-                      src="/event/image-2.png"
-                      alt="Conference hall seating"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover rounded-none group-hover:scale-105 transition-transform duration-1000"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-brand/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                  </div>
-                </Reveal>
-                <Reveal
-                  variant="left"
-                  delay={400}
-                  className="absolute -bottom-8 sm:-bottom-10 start-0 sm:start-auto ltr:sm:-left-10 rtl:sm:-right-10 w-3/5 aspect-[4/3] border-4 border-cream hidden sm:block rounded-none overflow-hidden bg-brand luxe-img-zoom group"
-                >
-                  <div className="relative w-full h-full">
-                    <Image
-                      src="/event/image-3.png"
-                      alt="Conference hall detail"
-                      fill
-                      sizes="(max-width: 1024px) 60vw, 30vw"
-                      className="object-cover rounded-none group-hover:scale-105 transition-transform duration-1000"
-                    />
+                  <div className="relative w-full aspect-[4/5] max-h-[560px] lg:max-h-none bg-cream rounded-none overflow-hidden border border-gold">
+                    <div
+                      className="flex flex-nowrap h-full w-[200%] transition-transform duration-700 ease-out"
+                      style={{
+                        transform: `translateX(${locale === "ar" ? eventPhotoIdx * (100 / 2) : -(eventPhotoIdx * (100 / 2))}%)`,
+                      }}
+                    >
+                      {EVENT_INTRO_IMAGES.map((src) => (
+                        <div key={src} className="flex-shrink-0 h-full w-1/2 relative">
+                          <Image
+                            src={src}
+                            alt="KaiSol conference hall"
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                            className="object-cover rounded-none"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                    {/* navigation balls */}
+                    <div className="absolute bottom-4 end-4 flex gap-1.5 z-10">
+                      {EVENT_INTRO_IMAGES.map((_, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          aria-label={`Photo ${i + 1}`}
+                          onClick={() => setEventPhotoIdx(i)}
+                          className={`!h-2 !w-2 !min-w-0 !rounded-full shrink-0 appearance-none border-0 p-0 transition-all duration-300 cursor-pointer ${
+                            i === eventPhotoIdx ? "bg-gold scale-125" : "bg-gold/50 hover:bg-gold"
+                          }`}
+                        />
+                      ))}
+                    </div>
                   </div>
                 </Reveal>
               </div>
@@ -156,7 +132,7 @@ export default function EventsPage() {
         </section>
 
         {/* ============ OCCASIONS ============ */}
-        <section className="w-full py-16 sm:py-20 md:py-28 bg-cream border-y border-gold rounded-none overflow-hidden">
+        <section className="w-full hidden py-16 sm:py-20 md:py-28 bg-cream border-y border-gold rounded-none overflow-hidden">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
             <Reveal variant="down">
               <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
@@ -199,7 +175,7 @@ export default function EventsPage() {
         </section>
 
         {/* ============ GALLERY ============ */}
-        <section className="w-full py-16 sm:py-20 md:py-28 bg-cream rounded-none overflow-hidden">
+        <section className="w-full hidden py-16 sm:py-20 md:py-28 bg-cream rounded-none overflow-hidden">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
             <Reveal variant="left">
               <div className="max-w-xl mb-10 md:mb-14">

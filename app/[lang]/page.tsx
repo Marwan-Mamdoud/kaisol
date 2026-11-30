@@ -749,17 +749,6 @@ export default function HomePage() {
             </Reveal>
             <VenueSlider venues={bars} startIndex={RESTAURANT_COUNT} />
 
-            {/* View all dining CTA */}
-            <Reveal variant="fade" delay={200}>
-              <div className="mt-10 md:mt-14 flex justify-center">
-                <a
-                  href={`/${locale}/dining`}
-                  className="luxe-btn inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-cream text-xs uppercase tracking-[0.2em] px-8 py-3.5 rounded-none"
-                >
-                  <span>{diningT("list.details")}</span>
-                </a>
-              </div>
-            </Reveal>
           </div>
         </section>
 

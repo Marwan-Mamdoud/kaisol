@@ -172,7 +172,7 @@ export default function WellnessPage() {
 
         
 
-<section className="relative w-full overflow-hidden bg-[#474544] text-[#EAE4D8]">
+<section className="relative w-full overflow-hidden bg-[#D9D2C6] text-brand">
   <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:min-h-[620px] lg:grid-cols-12">
 
     {/* Main spa photograph */}
@@ -197,43 +197,30 @@ export default function WellnessPage() {
     {/* Editorial content */}
     <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:px-12 lg:py-16 xl:px-16">
 
-      <Reveal variant="up">
-        <div className="mb-7 flex items-center gap-3">
-          <span className="h-px w-9 bg-gold" />
-          <span className="text-[10px] uppercase tracking-[0.28em] text-[#837867]">
-            {t("experiences.overline")}
-          </span>
-        </div>
-      </Reveal>
-
       <Reveal variant="left" delay={100}>
-        <h2 className="max-w-[12ch] font-heading text-4xl font-normal uppercase leading-[1.08] tracking-normal text-[#EAE4D8] sm:text-5xl lg:text-5xl xl:text-6xl">
+        <h2 className="max-w-[12ch] font-heading text-4xl font-normal uppercase leading-[1.08] tracking-normal text-brand sm:text-5xl lg:text-5xl xl:text-6xl">
           {t("spa.heading")}
         </h2>
       </Reveal>
 
       <Reveal variant="left" delay={200}>
-        <p className="mt-6 max-w-md text-sm font-light leading-7 text-[#8C9791] sm:text-base sm:leading-8">
+        <p className="mt-6 max-w-md text-sm font-light leading-7 text-brand sm:text-base sm:leading-8">
           {t("spa.description")}
         </p>
       </Reveal>
 
       {/* Wellness features */}
       <Reveal variant="up" delay={300}>
-        <div className="mt-9 border-t border-cream">
+        <div className="mt-9">
           {[
             { l: t("experiences.items.0.title"), i: EXPERIENCE_ICONS[0] },
             { l: t("experiences.items.2.title"), i: EXPERIENCE_ICONS[2] },
             { l: t("experiences.items.1.title"), i: EXPERIENCE_ICONS[1] },
-          ].map((s, index) => (
+          ].map((s) => (
             <div
               key={s.l}
-              className="flex items-center gap-4 border-b border-cream py-4"
+              className="flex items-center gap-4 py-4"
             >
-              <span className="w-5 shrink-0 font-heading text-sm text-gold">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-
               <svg
                 className="h-[18px] w-[18px] shrink-0 text-gold"
                 fill="none"
@@ -249,7 +236,7 @@ export default function WellnessPage() {
                 />
               </svg>
 
-              <span className="text-[10px] font-light uppercase leading-relaxed tracking-[0.16em] text-[#EAE4D8] sm:text-[11px]">
+              <span className="text-[10px] font-light uppercase leading-relaxed tracking-[0.16em] text-brand sm:text-[11px]">
                 {s.l}
               </span>
             </div>
@@ -257,12 +244,6 @@ export default function WellnessPage() {
         </div>
       </Reveal>
 
-      <Reveal variant="up" delay={400}>
-        <div className="mt-7 flex items-center gap-3 text-[9px] uppercase tracking-[0.24em] text-[#8C9791]">
-          <span className="h-px w-7 bg-gold" />
-          <span>KaiSol Wellness</span>
-        </div>
-      </Reveal>
     </div>
   </div>
 </section>
@@ -273,14 +254,6 @@ export default function WellnessPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-24 items-center">
               {/* Text */}
               <div className="lg:col-span-6 flex flex-col space-y-6 md:space-y-7">
-                <Reveal variant="left">
-                  <div className="flex items-center gap-4">
-                    <span className="text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">
-                      {t("gym.overline")}
-                    </span>
-                    <span className="w-12 h-px bg-gold" />
-                  </div>
-                </Reveal>
                 <Reveal variant="left" delay={150}>
                   <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight tracking-tight">
                     {t("gym.heading")}
@@ -290,34 +263,6 @@ export default function WellnessPage() {
                   <p className="text-brand text-[15px] sm:text-base md:text-lg font-light leading-relaxed">
                     {t("gym.description")}
                   </p>
-                </Reveal>
-                <Reveal variant="left" delay={450}>
-                  <div className="pt-4 border-t border-gold flex flex-wrap items-center gap-4">
-                    <a
-                      href={BOOKING_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="luxe-btn inline-flex items-center justify-center gap-2 bg-brand hover:bg-gold text-cream text-xs uppercase tracking-[0.2em] px-8 py-3.5 rounded-none"
-                    >
-                      {t("gym.cta")}
-                    </a>
-                    <span className="inline-flex items-center gap-2.5 text-[11px] md:text-xs uppercase tracking-[0.2em] text-brand">
-                      <svg
-                        className="w-4 h-4 text-gold shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={1.5}
-                          d={EXPERIENCE_ICONS[3]}
-                        />
-                      </svg>
-                      {t("experiences.items.3.title")}
-                    </span>
-                  </div>
                 </Reveal>
               </div>
 
@@ -426,13 +371,6 @@ export default function WellnessPage() {
     <Reveal variant="up" y={20}>
       <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between md:gap-12">
         <div className="max-w-2xl">
-          <div className="mb-5 flex items-center gap-3">
-            <span className="h-px w-8 bg-gold" />
-            <span className="text-[10px] uppercase tracking-[0.28em] text-gold">
-              {t("intro.overline")}
-            </span>
-          </div>
-
           <h2 className="max-w-[15ch] font-heading text-3xl font-normal uppercase leading-[1.12] text-brand sm:text-4xl md:text-5xl lg:text-6xl">
             {t("experiences.heading")}
           </h2>
@@ -498,9 +436,6 @@ export default function WellnessPage() {
                 {/* Image caption */}
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 md:p-8">
                   <div className="mb-3 flex items-center gap-3">
-                    <span className="font-heading text-sm text-gold">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                     <span className="h-px w-8 bg-gold transition-all duration-500 group-hover:w-14" />
                   </div>
 
@@ -511,7 +446,7 @@ export default function WellnessPage() {
               </div>
 
               {/* Description below the image */}
-              <div className="flex items-start justify-between gap-5 border-b border-gold py-4 sm:py-5">
+              <div className="flex items-start justify-between gap-5 border-b border-gold/40 py-4 sm:py-5">
                 <p className="max-w-md text-xs leading-6 text-brand sm:text-sm sm:leading-7">
                   {item.desc}
                 </p>

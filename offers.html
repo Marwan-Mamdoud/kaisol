@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exclusive Offers &amp; Packages — KaiSol Romance Resort</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-sand': '#E4DFD5',
+        'on-surface-sand': '#2B2825',
+        'light-primary': '#655A4F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7E7267',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#635D58',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAE1DA',
+        'light-on-secondary-container': '#34302B',
+        'light-tertiary': '#575B61',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#70747A',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#2B2825',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#DED9D7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#EFECE6',
+        'light-surface-container-high': '#E4DFD5',
+        'light-surface-container-highest': '#DDD7CC',
+        'light-on-surface': '#2B2825',
+        'light-surface-variant': '#ECE0D7',
+        'light-on-surface-variant': '#5C544E',
+        'light-outline': '#7E756E',
+        'light-outline-variant': '#CFC8BE',
+        'light-inverse-surface': '#2B2825',
+        'light-inverse-on-surface': '#FAF9F6',
+        'light-inverse-primary': '#D3C4B7',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#D3C4B7',
+        'dark-on-primary': '#382F26',
+        'dark-primary-container': '#7E7267',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#CEC5BE',
+        'dark-on-secondary': '#34302B',
+        'dark-secondary-container': '#4E4843',
+        'dark-on-secondary-container': '#EAE1DA',
+        'dark-tertiary': '#C3C7CD',
+        'dark-on-tertiary': '#2D3136',
+        'dark-tertiary-container': '#70747A',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141312',
+        'dark-on-background': '#E7E1DF',
+        'dark-surface': '#141312',
+        'dark-surface-dim': '#141312',
+        'dark-surface-bright': '#3B3938',
+        'dark-surface-container-lowest': '#0F0E0D',
+        'dark-surface-container-low': '#1D1B1A',
+        'dark-surface-container': '#211F1E',
+        'dark-surface-container-high': '#2B2A29',
+        'dark-surface-container-highest': '#363433',
+        'dark-on-surface': '#E7E1DF',
+        'dark-surface-variant': '#4D453F',
+        'dark-on-surface-variant': '#D0C4BC',
+        'dark-outline': '#998F87',
+        'dark-outline-variant': '#4D453F',
+        'dark-inverse-surface': '#E7E1DF',
+        'dark-inverse-on-surface': '#32302F',
+        'dark-inverse-primary': '#685C52',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '2px', fontWeight: '300' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '1.5px', fontWeight: '300' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0.75px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.75px', fontWeight: '400' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0.75px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-sm': ['11px', { lineHeight: '17px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['11px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.25px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&amp;family=Lato:wght@300;400;600;700&amp;family=Spline+Sans+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-light-primary">
+            <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1"></circle>
+            <path d="M9 18C11 13 17 13 19 18" stroke="currentColor" stroke-width="1"></path>
+            <circle cx="14" cy="10" r="2" stroke="currentColor" stroke-width="1"></circle>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span data-design-text-token="headline-sm" class="font-display text-headline-sm text-light-on-surface tracking-wide">KaiSol</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">ROMANCE RESORT</span>
+          </div>
+        </a>
+
+        <!-- Center Navigation -->
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-sm xl:gap-gutter-md">
+          <a href="#home" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">HOME</span>
+          </a>
+          <a href="#about" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">ABOUT US</span>
+          </a>
+          <a href="#dining" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">DINING</span>
+          </a>
+          <a href="#wellness" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">WELLNESS</span>
+          </a>
+          <a href="#gallery" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">GALLERY</span>
+          </a>
+          <a href="#accommodation" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">ACCOMMODATION</span>
+          </a>
+          <a href="#offers" aria-current="page" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface border-b border-light-on-surface pb-0.5">
+            <span data-design-text-token="label-sm">EXCLUSIVE OFFERS</span>
+          </a>
+          <a href="#events" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">EVENTS</span>
+          </a>
+          <a href="#sahl-hasheesh" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">SAHL HASHEESH</span>
+          </a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="hidden sm:flex items-center gap-gutter-xs text-light-on-surface-variant">
+            <button type="button" class="font-label text-label-sm uppercase text-light-on-surface">
+              <span data-design-text-token="label-sm">EN</span>
+            </button>
+            <span class="text-light-outline-variant">|</span>
+            <button type="button" class="font-label text-label-sm uppercase hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">AR</span>
+            </button>
+          </div>
+          <!-- COMPONENT: button-header -->
+          <button data-component-id="button-header" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-lg py-2.5 bg-light-primary-container text-light-on-primary-container rounded-sm uppercase tracking-widest transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">BOOK NOW</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Banner -->
+      <section class="relative w-full min-h-[380px] md:min-h-[440px] flex items-center justify-center overflow-hidden bg-light-inverse-surface">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDw7t4UyIK8Md6aMdHdaG9Apfj2Vhk7K5y2hMyOpLilk8Eq2_i-oYXScIgDoBpBOuaC5Dre3HnmfHPA-O9PYjsYciArwTAl9mHjoq_JNAKspTEBHaLYtrHc-ZKlfPzrfWCwwx0xeSjqlnjrOrVBx9vdYQA4UrnZlxxwjzqDAbfE7zx0CNHz4W8zh1PngcX0pcYTaU9kWw4o7ltyvx2m31Q2omgFgeXdDsN4kv_q92d_UGkuPqlLiAY1Q7s" alt="KaiSol Romance Resort grand dome architecture and pool courtyard" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-light-scrim/45"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-page-margin py-section text-center flex flex-col items-center gap-gutter-md">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-inverse-on-surface text-balance">
+            EXCLUSIVE OFFERS &amp;<br>PACKAGES
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface/90 max-w-lg text-pretty">
+            Discover thoughtfully curated offers designed to make your stay even more rewarding — exceptional value without compromising on luxury.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 1: Honeymoon Haven -->
+      <section class="max-w-5xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left: Two Side-by-Side Vertical Photos -->
+          <div class="md:col-span-6 grid grid-cols-2 gap-gutter-md">
+            <div class="aspect-[2/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnWzhce6LO85wsIeqMw-VNoS_4u6ETv_LItzaIBEr3ZN4qqyvnAR-7cVXjQscU8HhmudK8jMN6dlDN0Y-NDasErg3dyGfGdgb4TbmKKw40SkNo5RQp4sWR5sF8PdnYOmaWNtPoTfOjm0RLWdvo6u_kTjs_6Ir3H2b36g0LPK45TLuDuP6dgDJfUJ42rcN6qjUGcvv8Z9t2gYenV4EAO6qL7U8LzG-SHG0eRQ-Bdwc3pQgyIqNssMbUWXq4CIum6x1u1Q" alt="Couple holding hands on the beach at sunset" class="w-full h-full object-cover">
+            </div>
+            <div class="aspect-[2/3] overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_28_Sx98IDyBCwcUAubVa9YpGLbRdc2lRGKsbuH-jxg1asaQDDS_tBx8eBORhRBFsREl2b3j8UHaad3rXgktBcjas_kg24MY-YV4PgRymrdX1Mqfbh9HA-eCf3ojVGWvzc8bXHgjLKNhPw6WZVXRxUjYPdm6eyI_AN-wCxDy70gg0Q_WaD6HKF2IJLNBaRyGA_mdEVedYpS_Avgia7D7mnCU7rDjEYkGEtpgVl1Z2pZ8d5vC-fisY0mrDUjia" alt="Bride in white sunhat overlooking turquoise Red Sea waters" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <!-- Right: Copy & CTA -->
+          <div class="md:col-span-6 flex flex-col items-start gap-gutter-md md:pl-gutter-lg">
+            <span data-component-id="typography-label" data-component-type="typography" data-component-variant="label" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">HONEYMOON HAVEN</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-lg-mobile md:text-headline-md uppercase text-light-on-surface text-balance">
+              YOUR DREAM HONEYMOON IS NOW A REALITY
+            </h2>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
+              From exotic views to romantic candlelight dinners, experience your dream romantic honeymoon haven and create memories that you will cherish for a lifetime while enjoying a world of unmatched luxury, serenity and exclusivity.
+            </p>
+            <div class="pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-xl py-3 bg-light-primary-container text-light-on-primary-container rounded-sm uppercase tracking-widest transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">CHECK AVAILABILITY</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Honeymoon Special Benefits -->
+      <section class="max-w-5xl mx-auto px-page-margin pb-section">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left: Benefits List -->
+          <div class="md:col-span-7 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">
+              HONEYMOON SPECIAL BENEFITS
+            </span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-lg-mobile md:text-headline-md uppercase text-light-on-surface text-balance">
+              EXCLUSIVE PERKS FOR YOUR STAY
+            </h2>
+            <ul class="flex flex-col gap-gutter-xs list-disc pl-gutter-md text-light-on-surface-variant">
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Free Upgrade to Deluxe Pool View (subject to hotel availability)</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">VIP check-in upon arrival</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Early check-in (according to hotel availability and with previous reservation)</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Late check-out free of charge (according to hotel availability and with previous reservation)</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Special room decoration</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Amenities in the room, once per stay (fruit basket – honeymoon cake – oriental pastry)</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Romantic dinner on the beach (according to hotel availability and with previous reservation)</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Unlimited Dinner in à la carte restaurant (according to hotel availability and with previous reservation)</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Free transportation from Hurghada airport (according to hotel availability and with previous reservation)</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Daily entertainment show</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Gym free of charge</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Free Wi-Fi</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Free billiards</span></li>
+            </ul>
+          </div>
+
+          <!-- Right: Sunset Wine Toast Photo -->
+          <div class="md:col-span-5">
+            <div class="aspect-square overflow-hidden bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5wIZYlfKr6Edhxtymyb9H6hZNno58X6Jd3lI7EZv27lvaHxfSb_timGgq36i-MMOBV4UEunfvct0TSpeA9kzEG5dI8LQBQYypcqmRE8uE2J8FzZdqV8Pb6NpTpG-TafC49VwAV_9lGGjTExj02uSC1WSK6fMuatOD84pNWjgUSqTXJwMPBwGgP_5xHQtJuYDh5lCeXvLzqcKuHmpKr3oTtP0l7kw6uLvPgUS1RFy8L-cK7OtzwPB_Hx93" alt="Couple clinking wine glasses against golden ocean sunset" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Three Discount Photo Cards -->
+      <section class="max-w-5xl mx-auto px-page-margin pb-section">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- COMPONENT: card-interactive -->
+          <a href="#spa-discount" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative block aspect-[3/4] overflow-hidden bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBarY1UfnM7VU_5J3VSLain8zAZb_CZwuwOymAZjaPdaqhRYZATtnKlWzLMtJqTijQB-QMCVMwSTQ2ZsbwKR_oItPPERPgULeQc7ectDGc2rMnp-7JUax29fqUwHJE_N_4xi-mInQ7mCJ_vpxtzbPgKBz1eerlg2lZJASMCrs3GpqvBV0Hopbfn5641fjsXi2WhwBzWVbJmOTaH9XAP4OQcN6a2hBLQTc6854Oc0-hkBdqro36MwZ7U0k-J2w" alt="Indoor luxury spa swimming pool" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+            <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-light-scrim/80 via-light-scrim/30 to-transparent flex items-end justify-center p-gutter-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-inverse-on-surface uppercase text-center">15% DISCOUNT IN SPA</span>
+            </div>
+          </a>
+
+          <!-- COMPONENT: card-interactive -->
+          <a href="#salon-discount" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative block aspect-[3/4] overflow-hidden bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHvj-4XrM3OtfVxuHiWZ5LM_DBDnnvRXqHcI2VSZy1HXgJvoQPB5qHi0UhbhBN4_c4ReOoLG4-4xC3zzmpZvaNuLf-NgodC0M2vR_6tN3WWHwSavaWyGE5bnQ45Jowr-mUKEBsRy1p10BiEmdcjCoiw-bkHwS4ZrCzQi2HF4TBB-PbOSeUNgZ80TmQO8Osnv5PE7yNeJijH7RnSCRtJ7rI_WT81ljLYS77QmqcbLUFJb13KJJn6Uq1TWupKB8nfSg" alt="Relaxing hair wash treatment in beauty salon" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+            <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-light-scrim/80 via-light-scrim/30 to-transparent flex items-end justify-center p-gutter-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-inverse-on-surface uppercase text-center">15% DISCOUNT IN BEAUTY SALON</span>
+            </div>
+          </a>
+
+          <!-- COMPONENT: card-interactive -->
+          <a href="#laundry-discount" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative block aspect-[3/4] overflow-hidden bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrApVxulrSGJe9y-Z_Cwa4XIgTc3s2Q6dh1aw-VtybJgPKOrzJ02JWFCFEXyl1BBJ2PHuIeMuYZEH8PAkDKDKLSfE6rYFisJEt_CU_WpbfH8t_YxLYB5TK-cfbdxz8lqaZKNYIYGJtty1-S8JUAtlauziR0-KtU4gI92S09zxKD4Hz5O9e6-a7fjWjqCtIvmZ6WiG5owQ2nsPv_SiILIhM3ZsjsofHhYJWN_a1T25RQsKFTKdOb1WBvSeNs5ET1X81Jnfg" alt="Housekeeping staff holding fresh white folded towels" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+            <div class="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-light-scrim/80 via-light-scrim/30 to-transparent flex items-end justify-center p-gutter-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-inverse-on-surface uppercase text-center">25% DISCOUNT ON THE LAUNDRY SERVICE</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 4: Terms & Conditions -->
+      <section class="max-w-5xl mx-auto px-page-margin pb-section">
+        <div class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-surface-variant">
+            TERMS &amp; CONDITIONS
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl text-light-on-surface-variant">
+            <ul class="flex flex-col gap-gutter-xs list-disc pl-gutter-md">
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Marriage certificate required, issued within the last 6 months.</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Based on all inclusive Rate for mountain view room.</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Minimum stay 3 nights.</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Check-in: 02:00 pm.</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Check-out: 12:00 pm.</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Special requests are subject to hotel availability.</span></li>
+            </ul>
+            <ul class="flex flex-col gap-gutter-xs list-disc pl-gutter-md">
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">In case of cancellation or no-show after payment is finalized, one night will be charged.</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Minimum age at the hotel 16 years old.</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">No check-in will take place for any child.</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Room service is not included in meal plans.</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">Missing meals are not refundable or chargeable.</span></li>
+              <li><span data-design-text-token="body-sm" class="font-body text-body-sm">The above rates are valid for the Egyptian and foreign residents only.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Discover the KaiSol Experience -->
+      <section class="w-full bg-surface-sand text-on-surface-sand py-section">
+        <div class="max-w-5xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-xl">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-lg-mobile md:text-headline-md uppercase text-light-on-surface text-balance">
+              DISCOVER THE KAISOL EXPERIENCE
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              From soothing spa days to world-cuisine dinners and upgraded stays, every moment at KaiSol is designed to bring out the best of your visit.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Card 1: Spa & Gym -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full bg-transparent">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBDoJprrLvH9QolBOtO1t4N5L6QVzg0yQsTNCIQD2YNZ4k4wYMcVUAftlJwp-Y7g2qWgNeULO8Cz3paZzY63Muvfm-vSFeaTLKC6iuFN5SMbbBs3DETsKbTpOGU5DAmyFj-m2B2ZOxmqwFGCXVVaiNeUxE2GtbFK7xseOgmAyImlldW6KGwjCh6dTPTmVignmFrZoKo-TZXxwzZSNG5vCkX9pInB6QHZud7ntEuHA7LA09mhCD9sIGc37ZicQ" alt="Guest relaxing in white spa robe surrounded by greenery" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col flex-1 justify-between border border-t-0 border-light-outline-variant p-gutter-lg gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface uppercase">SPA &amp; GYM</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                    Nothing defines rejuvenation like a relaxing day at the spa — Eastern and Western treatments, sauna and massages — plus a fully equipped gym.
+                  </p>
+                </div>
+                <a href="#spa-gym" class="inline-flex items-center gap-gutter-xs text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">EXPLORE</span>
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 2: Dining -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full bg-transparent">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD8hCsEuhyudzXx8Nybuepc0D3PtZ2-CvTCXpXbz25Xwh1H7RcGKL_ZiCOH84-EvbbvdKOOajVNwlrfDJ63qw2E0Hql3ssiwJ1YOXZdEkQxV8CLHVNrJfdBIE0fGsUTXRR_fzYRhtfVO4SqttFPL1mcM9t3EhrG00TuWsT1EqEOsyur9dw8rpKvzhuI3mNT2musGz1J12DPLtZ5Y84IDxNLhZbD6bVM5QYXyhLBfnTxsYQ0XhtXiAtbQcmPTQ" alt="Fine dining restaurant interior with arched windows" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col flex-1 justify-between border border-t-0 border-light-outline-variant p-gutter-lg gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface uppercase">DINING</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                    From cuisines of the Far East to the Far West — savor every bite in the most refined and tasteful restaurants led by skilled chefs.
+                  </p>
+                </div>
+                <a href="#dining" class="inline-flex items-center gap-gutter-xs text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">EXPLORE</span>
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 3: Rooms & Suites -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="flex flex-col h-full bg-transparent">
+              <div class="w-full aspect-[4/3] overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7XaZnjKDBj8CS_Ns8j_t6X5GBuvPR8twzojUADtJZYkERCiCTi7WSs6-AHXzEguHlS3Zmmpl3QqoOZd_f-kU6KNUWh98s6gOBJ1v5v-_R5y-h1IITanlNrfCYGy3cJaIBh_kXjnw5p58EpLygkrQuowLxv-HwUktMtloKIot2PGTAzDRTWcXTi8VyUm5wAnDQfR2YknuT5-N9nRalt8ilk_WyLQ_z-0OrjnXNLr7XY9IO_RQ4GdZiyWYikZ1c59u-bQ" alt="Luxury resort suite with king bed and warm lighting" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col flex-1 justify-between border border-t-0 border-light-outline-variant p-gutter-lg gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface uppercase">ROOMS &amp; SUITES</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                    From Deluxe Rooms to Jacuzzi Suites — upscaled accommodation with on-the-spot services and luxurious amenities.
+                  </p>
+                </div>
+                <a href="#rooms-suites" class="inline-flex items-center gap-gutter-xs text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">EXPLORE</span>
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Bottom CTA Banner -->
+      <section class="relative w-full min-h-[360px] flex items-center justify-center overflow-hidden bg-light-inverse-surface">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAk6b9XByMVM7E4bIJ_2p7KWHrt2rZe85if9cRpp8IzpTJSrW-asn50WmPHWles7ikghX_VQhrxf7hSEz_QvQPUHMpFyq9J1O31pvc6HF0syUDpmQS1c7qDswvOpeDcwDn1y-VityI3FEpiIGsx17Zysjyr67ufAj468GzSkUW-lraFkUuRgue-sP6xsZ4tztItg5q-_ECyijOkIWbt4beb2D5Yr2TiXVEiMA7A0icTGhkrTGV_TAva3qMnzA" alt="KaiSol Romance Resort courtyard architecture" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-light-scrim/60"></div>
+        <div class="relative z-10 max-w-3xl mx-auto px-page-margin py-section text-center flex flex-col items-center gap-gutter-md">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-light-inverse-on-surface text-balance">
+            LOOKING FOR A RELAXING<br>RESORT VACATION RENTAL?
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface/85 text-pretty">
+            Check availability and book your stay at KaiSol Romance Resort — Sahl Hasheesh
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-xl py-3 bg-light-primary-container text-light-on-primary-container rounded-sm uppercase tracking-widest transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-inverse-on-surface">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">CHECK AVAILABILITY</span>
+            </button>
+
+            <!-- COMPONENT: button-with-icon -->
+            <a href="tel:+201273288897" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 border border-light-inverse-on-surface/60 text-light-inverse-on-surface rounded-sm transition-colors duration-state-change ease-state-change hover:bg-light-inverse-on-surface/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-inverse-on-surface">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">call</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">+201273288897</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

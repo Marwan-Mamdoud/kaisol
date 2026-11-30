@@ -98,7 +98,7 @@ function RoomHeroSlider({
               type="button"
               aria-label="Previous photo"
               onClick={() => goPhoto(-1)}
-              className="absolute top-1/2 -translate-y-1/2 start-3 md:start-6 z-30 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center bg-cream backdrop-blur-md border border-cream text-brand hover:bg-gold hover:border-gold hover:text-cream active:scale-95 transition-all duration-300 rounded-none cursor-pointer"
+              className="absolute top-1/2 -translate-y-1/2 start-3 md:start-6 z-30 flex items-center justify-center text-cream hover:text-gold active:scale-95 transition-all duration-300 cursor-pointer drop-shadow-md"
             >
               <svg className="w-5 h-5 rtl-flip" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -108,7 +108,7 @@ function RoomHeroSlider({
               type="button"
               aria-label="Next photo"
               onClick={() => goPhoto(1)}
-              className="absolute top-1/2 -translate-y-1/2 end-3 md:end-6 z-30 w-11 h-11 md:w-12 md:h-12 flex items-center justify-center bg-cream backdrop-blur-md border border-cream text-brand hover:bg-gold hover:border-gold hover:text-cream active:scale-95 transition-all duration-300 rounded-none cursor-pointer"
+              className="absolute top-1/2 -translate-y-1/2 end-3 md:end-6 z-30 flex items-center justify-center text-cream hover:text-gold active:scale-95 transition-all duration-300 cursor-pointer drop-shadow-md"
             >
               <svg className="w-5 h-5 rtl-flip" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -121,20 +121,10 @@ function RoomHeroSlider({
         <div className="absolute inset-x-0 bottom-0 z-30">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full pb-8 md:pb-10 flex items-end justify-between gap-6">
             <div className="min-w-0">
-              <p className="text-[11px] md:text-xs uppercase tracking-[0.3em] text-gold font-semibold mb-3">
-                {roomTag} · {roomMeta}
-              </p>
               <h1 className="font-heading uppercase text-3xl sm:text-5xl md:text-6xl font-light text-cream leading-tight">
                 {roomName}
               </h1>
             </div>
-            <span className="font-heading text-xl md:text-2xl text-cream tabular-nums shrink-0 hidden sm:block">
-              {String(photoIdx + 1).padStart(2, "0")}
-              <span className="text-cream text-base md:text-lg">
-                {" "}
-                / {String(gallery.length).padStart(2, "0")}
-              </span>
-            </span>
           </div>
         </div>
       </div>
@@ -151,28 +141,6 @@ function RoomHeroSlider({
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 12H5M11 6l-6 6 6 6" />
               </svg>
               {backLabel}
-            </a>
-            <span className="font-heading text-lg text-cream tabular-nums sm:hidden">
-              {String(photoIdx + 1).padStart(2, "0")}
-              <span className="text-cream text-sm"> / {gallery.length}</span>
-            </span>
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="luxe-btn lg:hidden inline-flex items-center justify-center bg-gold hover:bg-gold-hover text-cream text-[11px] uppercase tracking-[0.2em] px-6 py-3 rounded-none whitespace-nowrap"
-            >
-              {bookLabel}
-            </a>
-          </div>
-          <div className="hidden lg:block">
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="luxe-btn luxe-shimmer inline-flex items-center justify-center gap-3 bg-gold hover:bg-gold-hover text-cream text-xs uppercase tracking-[0.25em] px-10 py-4 rounded-none whitespace-nowrap"
-            >
-              <span>{bookLabel}</span>
             </a>
           </div>
           <div className="flex items-center gap-2.5 overflow-x-auto flex-1 py-1">
@@ -301,7 +269,7 @@ export default function RoomDetailPage() {
         </section>
 
         {/* ============ SIMILAR ROOMS ============ */}
-        <section className="w-full py-14 md:py-20 bg-cream border-y border-gold rounded-none overflow-hidden">
+        <section className="w-full py-14 md:py-20 bg-cream border-b border-gold rounded-none overflow-hidden">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
             <Reveal variant="down">
               <h2 className="font-heading uppercase text-2xl sm:text-3xl md:text-4xl font-light text-brand text-center mb-8 md:mb-12">
@@ -329,9 +297,6 @@ export default function RoomDetailPage() {
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className="object-cover group-hover:scale-105 transition-transform duration-1000"
                         />
-                        <span className="absolute top-4 start-4 bg-brand text-cream px-3 py-1 text-[9px] uppercase tracking-[0.25em] border border-gold rounded-none">
-                          {r.tag}
-                        </span>
                       </div>
                       <div className="p-6">
                         <p className="text-[10px] uppercase tracking-[0.25em] text-gold font-semibold mb-2">

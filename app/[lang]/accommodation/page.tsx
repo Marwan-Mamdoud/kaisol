@@ -70,7 +70,7 @@ export default function AccommodationPage() {
               className="object-cover anim-hero-bg"
             />
           </div>
-          <div className="relative z-10 max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pb-12 md:pb-16 pt-32">
+          <div className="relative hidden z-10 max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pb-12 md:pb-16 pt-32">
             <h1
               className="anim-hero-rise uppercase text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-cream leading-[1.02]"
               style={{ animationDelay: "200ms" }}
@@ -223,9 +223,6 @@ export default function AccommodationPage() {
                         sizes="(max-width: 1024px) 100vw, 50vw"
                         className="object-cover group-hover:scale-105 transition-transform duration-1000"
                       />
-                      <span className="absolute top-4 start-4 bg-brand backdrop-blur-sm text-cream px-3 py-1.5 text-[9px] md:text-[10px] uppercase tracking-[0.25em] font-medium border border-gold rounded-none">
-                        {r.tag}
-                      </span>
                     </div>
                     <div className={`p-6 sm:p-8 md:p-10 flex flex-col justify-center lg:col-span-2 ${flip ? "lg:order-1" : ""}`}>
                       <p className="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold mb-3">
@@ -250,17 +247,9 @@ export default function AccommodationPage() {
                       <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                         <a
                           href={`/${locale}/accommodation/${ROOM_SLUGS[ri]}`}
-                          className="luxe-btn inline-flex items-center justify-center gap-2 bg-brand hover:bg-gold text-cream text-xs uppercase tracking-[0.2em] px-8 py-3.5 rounded-none text-center"
+                          className="luxe-btn inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-cream text-xs uppercase tracking-[0.2em] px-8 py-3.5 rounded-none text-center"
                         >
                           {t("list.details")}
-                        </a>
-                        <a
-                          href={BOOKING_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center sm:justify-start gap-2 text-xs uppercase tracking-[0.18em] text-gold hover:text-brand transition-colors rounded-none"
-                        >
-                          {t("list.book")}
                         </a>
                       </div>
                     </div>
@@ -272,7 +261,7 @@ export default function AccommodationPage() {
         </section>
 
         {/* ============ POLICIES ============ */}
-        <section className="w-full py-14 md:py-20 bg-cream border-y border-gold rounded-none">
+        <section className="w-full hidden py-14 md:py-20 bg-cream border-y border-gold rounded-none">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
             <Reveal variant="down">
               <h2 className="font-heading uppercase text-2xl sm:text-3xl md:text-4xl font-light text-brand text-center mb-8 md:mb-12">

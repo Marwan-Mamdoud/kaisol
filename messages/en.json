@@ -447,7 +447,7 @@
       "eyebrow": "Spa & Gym",
       "titleA": "Wellness &",
       "titleB": "Relaxation",
-      "subtitle": "Nothing defines rejuvenation like a relaxing day at the spa — a wonderful mixture of Eastern and Western mind and body treatments, complemented by a highly equipped gym.",
+      "subtitle": "Experience rejuvenating treatments and calming wellness rituals to restore balance to body and mind.",
       "cta": "Reserve Now"
     },
     "intro": {
@@ -526,7 +526,7 @@
       "dress": "Dress Code",
       "indoor": "Indoor Seats",
       "outdoor": "Outdoor Seats",
-      "similar": "You May Also Like"
+      "similar": "Explore More"
     },
     "venues": [
       {
@@ -757,7 +757,7 @@
     },
     "detail": {
       "back": "All Rooms & Suites",
-      "similar": "Similar Rooms",
+      "similar": "Explore More",
       "book": "Book This Room",
       "amenities": "Amenities",
       "facts": "Room Facts",
