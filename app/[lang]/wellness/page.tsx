@@ -55,16 +55,6 @@ export default function WellnessPage() {
             >
               {t("hero.subtitle")}
             </p>
-            <div className="anim-hero-rise mt-8" style={{ animationDelay: "500ms" }}>
-              <a
-                href={BOOKING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="luxe-btn luxe-shimmer inline-flex items-center justify-center gap-3 bg-gold hover:bg-gold-hover text-cream text-xs uppercase tracking-[0.25em] px-10 py-4 rounded-none"
-              >
-                <span>{t("hero.cta")}</span>
-              </a>
-            </div>
           </div>
         </section>
 
@@ -252,23 +242,9 @@ export default function WellnessPage() {
         <section className="w-full py-16 sm:py-20 md:py-28 bg-cream rounded-none overflow-hidden">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-24 items-center">
-              {/* Text */}
-              <div className="lg:col-span-6 flex flex-col space-y-6 md:space-y-7">
-                <Reveal variant="left" delay={150}>
-                  <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight tracking-tight">
-                    {t("gym.heading")}
-                  </h2>
-                </Reveal>
-                <Reveal variant="left" delay={300}>
-                  <p className="text-brand text-[15px] sm:text-base md:text-lg font-light leading-relaxed">
-                    {t("gym.description")}
-                  </p>
-                </Reveal>
-              </div>
-
               {/* Image */}
               <div className="lg:col-span-6">
-                <Reveal variant="right" y={40}>
+                <Reveal variant="left" y={40}>
                   <div className="luxe-img-zoom group relative w-full aspect-[4/5] max-h-[560px] lg:max-h-none border border-gold bg-cream rounded-none overflow-hidden">
                     <Image
                       src="/gallary/photo-12.png"
@@ -279,6 +255,20 @@ export default function WellnessPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-brand/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                   </div>
+                </Reveal>
+              </div>
+
+              {/* Text */}
+              <div className="lg:col-span-6 flex flex-col space-y-6 md:space-y-7 lg:ps-6">
+                <Reveal variant="right" delay={150}>
+                  <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight tracking-tight">
+                    {t("gym.heading")}
+                  </h2>
+                </Reveal>
+                <Reveal variant="right" delay={300}>
+                  <p className="text-brand text-[15px] sm:text-base md:text-lg font-light leading-relaxed">
+                    {t("gym.description")}
+                  </p>
                 </Reveal>
               </div>
             </div>

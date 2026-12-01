@@ -29,6 +29,7 @@ function RoomHeroSlider({
   backHref,
   backLabel,
   bookLabel,
+  homeHref,
 }: {
   gallery: string[];
   roomName: string;
@@ -37,6 +38,7 @@ function RoomHeroSlider({
   backHref: string;
   backLabel: string;
   bookLabel: string;
+  homeHref: string;
 }) {
   const [photoIdx, setPhotoIdx] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -127,6 +129,23 @@ function RoomHeroSlider({
             </div>
           </div>
         </div>
+
+        {/* Navigation dots */}
+        {gallery.length > 1 && (
+          <div className="absolute inset-x-0 bottom-3 z-30 flex justify-center gap-1.5">
+            {gallery.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-label={`Go to photo ${i + 1}`}
+                onClick={() => setPhotoIdx(i)}
+                className={`h-2 w-2 border-0 p-0 rounded-full! transition-all duration-300 cursor-pointer ${
+                  i === photoIdx ? "bg-gold" : "bg-cream/60 hover:bg-cream"
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Control row: back + book + thumbs */}
@@ -134,37 +153,18 @@ function RoomHeroSlider({
         <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 py-5 md:py-6 flex flex-col lg:flex-row lg:items-center gap-5">
           <div className="flex items-center justify-between gap-4 lg:w-auto lg:shrink-0">
             <a
-              href={backHref}
-              className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-brand hover:text-gold transition-colors whitespace-nowrap"
+              href={homeHref}
+              className="inline-flex items-center text-[11px] uppercase tracking-[0.25em] text-brand hover:text-gold transition-colors whitespace-nowrap"
             >
-              <svg className="w-4 h-4 rtl-flip" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 12H5M11 6l-6 6 6 6" />
-              </svg>
-              {backLabel}
+              Home
             </a>
-          </div>
-          <div className="flex items-center gap-2.5 overflow-x-auto flex-1 py-1">
-            {gallery.map((src, i) => (
-              <button
-                key={src}
-                type="button"
-                onClick={() => setPhotoIdx(i)}
-                aria-label={`Photo ${i + 1}`}
-                className={`relative h-14 md:h-16 aspect-video shrink-0 overflow-hidden rounded-none cursor-pointer transition-all duration-300 ${
-                  i === photoIdx
-                    ? "ring-2 ring-gold opacity-100"
-                    : "opacity-50 hover:opacity-90"
-                }`}
-              >
-                <Image
-                  src={src}
-                  alt=""
-                  fill
-                  sizes="160px"
-                  className="object-cover"
-                />
-              </button>
-            ))}
+            <span className="text-[11px] text-gold" aria-hidden="true">|</span>
+            <a
+              href={backHref}
+              className="inline-flex items-center text-[11px] uppercase tracking-[0.25em] text-brand hover:text-gold transition-colors whitespace-nowrap"
+            >
+              Rooms &amp; Suites
+            </a>
           </div>
         </div>
       </div>
@@ -204,6 +204,7 @@ export default function RoomDetailPage() {
           backHref={`/${locale}/accommodation`}
           backLabel={t("back")}
           bookLabel={t("book")}
+          homeHref={`/${locale}`}
         />
 
         {/* ============ DESCRIPTION + FACTS RIBBON ============ */}
@@ -249,7 +250,7 @@ export default function RoomDetailPage() {
                   {room.amenities.map((a) => (
                     <span
                       key={a}
-                      className="text-[11px] md:text-xs uppercase tracking-[0.14em] text-brand border border-gold px-4 py-2 hover:border-gold hover:text-gold transition-colors duration-300"
+                      className="text-[11px] md:text-xs uppercase tracking-[0.14em] text-brand bg-gold/10 px-4 py-2 hover:text-gold transition-colors duration-300"
                     >
                       {a}
                     </span>

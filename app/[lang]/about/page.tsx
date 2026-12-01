@@ -57,24 +57,10 @@ export default function AboutPage() {
               <p className="mt-7 md:mt-9 max-w-md text-sm sm:text-base text-brand font-light leading-relaxed">
                 {t("hero.subtitle")}
               </p>
-              <div className="mt-8 md:mt-10">
-                <a
-                  href={BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="luxe-btn inline-flex items-center justify-center bg-gold hover:bg-gold-hover text-cream text-xs uppercase tracking-[0.2em] px-9 py-4 rounded-none"
-                >
-                  {t("hero.cta")}
-                </a>
-              </div>
             </div>
 
             <div className="lg:col-span-6 anim-hero-rise [animation-delay:180ms]">
               <div className="relative mx-auto max-w-md lg:max-w-none">
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -inset-3 sm:-inset-4 border border-gold translate-x-3 translate-y-3 rtl:-translate-x-3"
-                />
                 <div className="relative aspect-[3/4] sm:aspect-[4/5] overflow-hidden rounded-none bg-cream">
                   <Image
                     src="/site-images/about-us-hero.png"
@@ -200,18 +186,6 @@ export default function AboutPage() {
               ))}
             </div>
 
-            <Reveal variant="fade" delay={200}>
-              <div className="mt-10 md:mt-12 flex justify-center">
-                <a
-                  href={BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="luxe-btn inline-flex items-center justify-center bg-brand hover:bg-gold text-cream text-[11px] md:text-xs uppercase tracking-[0.22em] px-9 py-4 rounded-none"
-                >
-                  {t("responsibility.cta")}
-                </a>
-              </div>
-            </Reveal>
           </div>
         </section>
 

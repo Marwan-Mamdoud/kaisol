@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Partners from "../components/Partners";
@@ -48,24 +48,25 @@ const DISCOVER_ITEMS = [
     img: "/site-images/wellness-page-2.png",
     title: "SPA & GYM",
     desc: "Nothing defines rejuvenation like a relaxing day at the spa — Eastern and Western treatments, sauna and massages — plus a fully equipped gym.",
-    href: "/wellness",
+    href: "wellness",
   },
   {
     img: "/dining/pavilon.png",
     title: "DINING",
     desc: "From cuisines of the Far East to the Far West — savor every bite in the most refined and tasteful restaurants led by skilled chefs.",
-    href: "/dining",
+    href: "dining",
   },
   {
     img: "/room1/image.png",
     title: "ROOMS & SUITES",
     desc: "From Deluxe Rooms to Jacuzzi Suites — upscaled accommodation with on-the-spot services and luxurious amenities.",
-    href: "/accommodation",
+    href: "accommodation",
   },
 ];
 
 export default function OffersPage() {
   const t = useTranslations("Offers");
+  const locale = useLocale();
 
   return (
     <>
@@ -151,7 +152,7 @@ export default function OffersPage() {
         </section>
 
         {/* ============ HONEYMOON SPECIAL BENEFITS ============ */}
-        <section className="w-full py-16 sm:py-20 md:py-24 bg-gold/15 rounded-none overflow-hidden">
+        <section className="w-full py-16 sm:py-20 md:py-24 bg-[#EDE8E0] rounded-none overflow-hidden">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
               <div className="md:col-span-7 flex flex-col gap-5">
@@ -220,7 +221,7 @@ export default function OffersPage() {
         </section>
 
         {/* ============ TERMS & CONDITIONS ============ */}
-        <section className="w-full py-16 sm:py-20 md:py-24 bg-gold/15 rounded-none overflow-hidden">
+        <section className="w-full py-16 sm:py-20 md:py-24 bg-[#EDE8E0] rounded-none overflow-hidden">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
             <div className="flex flex-col gap-5">
               <h2 className="text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">
@@ -287,7 +288,7 @@ export default function OffersPage() {
                       </p>
                     </div>
                     <a
-                      href={card.href}
+                      href={`/${locale}/${card.href}`}
                       className="inline-flex items-center gap-2 text-brand hover:text-gold transition-colors"
                     >
                       <span className="text-[11px] uppercase tracking-[0.2em]">

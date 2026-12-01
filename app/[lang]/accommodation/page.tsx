@@ -238,7 +238,7 @@ export default function AccommodationPage() {
                         {r.amenities.slice(0, 4).map((a) => (
                           <span
                             key={a}
-                            className="text-[10px] md:text-[11px] uppercase tracking-[0.14em] text-brand border border-gold px-3 py-1.5"
+                            className="text-[10px] md:text-[11px] uppercase tracking-[0.14em] text-brand bg-gold/10 px-3 py-1.5"
                           >
                             {a}
                           </span>

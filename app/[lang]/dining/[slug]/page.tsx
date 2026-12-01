@@ -145,20 +145,6 @@ function VenueHeroSlider({
               </svg>
               {backLabel}
             </a>
-            <a
-              href={RESERVE_TEL}
-              className="luxe-btn lg:hidden inline-flex items-center justify-center bg-gold hover:bg-gold-hover text-cream text-[11px] uppercase tracking-[0.2em] px-6 py-3 rounded-none whitespace-nowrap"
-            >
-              {bookLabel}
-            </a>
-          </div>
-          <div className="hidden lg:block">
-            <a
-              href={RESERVE_TEL}
-              className="luxe-btn luxe-shimmer inline-flex items-center justify-center gap-3 bg-gold hover:bg-gold-hover text-cream text-xs uppercase tracking-[0.25em] px-10 py-4 rounded-none whitespace-nowrap"
-            >
-              <span>{bookLabel}</span>
-            </a>
           </div>
           {gallery.length > 1 && (
             <div className="flex items-center gap-2.5 overflow-x-auto flex-1 py-1">
@@ -304,7 +290,7 @@ export default function VenueDetailPage() {
                   >
                     <a
                       href={`/${locale}/dining/${VENUE_SLUGS[si]}`}
-                      className="luxe-card group block bg-cream border border-gold hover:border-gold rounded-none overflow-hidden h-full"
+                      className="luxe-card group block bg-cream rounded-none overflow-hidden h-full"
                     >
                       <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream">
                         <Image
@@ -319,6 +305,9 @@ export default function VenueDetailPage() {
                         <h3 className="font-heading uppercase text-xl md:text-2xl text-brand font-normal group-hover:text-gold transition-colors duration-300">
                           {r.name}
                         </h3>
+                        <p className="text-sm text-brand font-light leading-relaxed mt-2">
+                          {r.desc}
+                        </p>
                       </div>
                     </a>
                   </Reveal>

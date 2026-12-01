@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dine at KaiSol — KaiSol Romance Resort</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface-sand': '#E4DFD5',
+        'on-surface-sand': '#2B2825',
+        'light-primary': '#655A4F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7E7267',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#635D58',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EAE1DA',
+        'light-on-secondary-container': '#34302B',
+        'light-tertiary': '#575B61',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#70747A',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9F6',
+        'light-on-background': '#2B2825',
+        'light-surface': '#FAF9F6',
+        'light-surface-dim': '#DED9D7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#EFECE6',
+        'light-surface-container-high': '#E4DFD5',
+        'light-surface-container-highest': '#DDD7CC',
+        'light-on-surface': '#2B2825',
+        'light-surface-variant': '#ECE0D7',
+        'light-on-surface-variant': '#5C544E',
+        'light-outline': '#7E756E',
+        'light-outline-variant': '#CFC8BE',
+        'light-inverse-surface': '#2B2825',
+        'light-inverse-on-surface': '#FAF9F6',
+        'light-inverse-primary': '#D3C4B7',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#D3C4B7',
+        'dark-on-primary': '#382F26',
+        'dark-primary-container': '#7E7267',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#CEC5BE',
+        'dark-on-secondary': '#34302B',
+        'dark-secondary-container': '#4E4843',
+        'dark-on-secondary-container': '#EAE1DA',
+        'dark-tertiary': '#C3C7CD',
+        'dark-on-tertiary': '#2D3136',
+        'dark-tertiary-container': '#70747A',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141312',
+        'dark-on-background': '#E7E1DF',
+        'dark-surface': '#141312',
+        'dark-surface-dim': '#141312',
+        'dark-surface-bright': '#3B3938',
+        'dark-surface-container-lowest': '#0F0E0D',
+        'dark-surface-container-low': '#1D1B1A',
+        'dark-surface-container': '#211F1E',
+        'dark-surface-container-high': '#2B2A29',
+        'dark-surface-container-highest': '#363433',
+        'dark-on-surface': '#E7E1DF',
+        'dark-surface-variant': '#4D453F',
+        'dark-on-surface-variant': '#D0C4BC',
+        'dark-outline': '#998F87',
+        'dark-outline-variant': '#4D453F',
+        'dark-inverse-surface': '#E7E1DF',
+        'dark-inverse-on-surface': '#32302F',
+        'dark-inverse-primary': '#685C52',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Lato"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '2px', fontWeight: '300' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '1.5px', fontWeight: '300' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0.75px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '0.75px', fontWeight: '400' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0.75px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-sm': ['11px', { lineHeight: '17px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['11px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.25px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&amp;family=Lato:wght@300;400;600;700&amp;family=Spline+Sans+Mono:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Shell Parity with Exclusive Offers) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="text-light-primary">
+            <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1"></circle>
+            <path d="M9 18C11 13 17 13 19 18" stroke="currentColor" stroke-width="1"></path>
+            <circle cx="14" cy="10" r="2" stroke="currentColor" stroke-width="1"></circle>
+          </svg>
+          <div class="flex flex-col leading-none">
+            <span data-design-text-token="headline-sm" class="font-display text-headline-sm text-light-on-surface tracking-wide">KaiSol</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">ROMANCE RESORT</span>
+          </div>
+        </a>
+
+        <!-- Center Navigation -->
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-sm xl:gap-gutter-md">
+          <a href="#home" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">HOME</span>
+          </a>
+          <a href="#about" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">ABOUT US</span>
+          </a>
+          <a href="#dining" aria-current="page" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface border-b border-light-on-surface pb-0.5">
+            <span data-design-text-token="label-sm">DINING</span>
+          </a>
+          <a href="#wellness" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">WELLNESS</span>
+          </a>
+          <a href="#gallery" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">GALLERY</span>
+          </a>
+          <a href="#accommodation" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">ACCOMMODATION</span>
+          </a>
+          <a href="../exclusive-offers/ExclusiveOffers.html" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">EXCLUSIVE OFFERS</span>
+          </a>
+          <a href="#events" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">EVENTS</span>
+          </a>
+          <a href="#sahl-hasheesh" class="shrink-0 font-label text-label-sm uppercase text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">SAHL HASHEESH</span>
+          </a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="hidden sm:flex items-center gap-gutter-xs text-light-on-surface-variant">
+            <button type="button" class="font-label text-label-sm uppercase text-light-on-surface">
+              <span data-design-text-token="label-sm">EN</span>
+            </button>
+            <span class="text-light-outline-variant">|</span>
+            <button type="button" class="font-label text-label-sm uppercase hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">AR</span>
+            </button>
+          </div>
+          <!-- COMPONENT: button-header -->
+          <button data-component-id="button-header" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-lg py-2.5 bg-light-primary-container text-light-on-primary-container rounded-sm uppercase tracking-widest transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">BOOK NOW</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Banner -->
+      <section class="relative w-full min-h-[340px] md:min-h-[400px] flex items-center justify-center overflow-hidden bg-light-inverse-surface">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrACkUrz2lbBavCpzwnA3bVDX58maMphSl0LUytm-9wWAB9eAtyHoWbtycpe-0gO3koPKFl7Ml7NvsGvuMRcuCE0pG5ltA2djIpyCbciiFUwlhD_CG8ZRs1OYaJbwZg5WZXgtY2iYXMIZdTjC3VKsQTLc5dT2BzfdOFcB6a4rHsEX3NdeXutMzIuftkjVdeHY0lLiQ5FGWl9RkR9Xl7-bVd0i5bheT4e8xU3Xx7koMs_rpS7YyZ1g0kRftNZ" alt="Gourmet seafood pasta served at KaiSol Romance Resort" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-light-scrim/45"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-page-margin py-section text-center flex flex-col items-center gap-gutter-sm">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-inverse-on-surface text-balance">
+            Dine at KaiSol
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface/90 max-w-xl text-pretty">
+            Exceptional cuisine, exquisite ambiance, and moments to savor by the Red Sea
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 1: Restaurants -->
+      <section class="w-full py-section overflow-hidden">
+        <div class="max-w-3xl mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-md mb-gutter-xl">
+          <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            Restaurants
+          </h2>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-2xl">
+            Savor moments of connection in refined restaurants led by experienced chefs upholding authentic culinary techniques and cultural heritage. Each restaurant brings meticulously crafted dishes prepared with high-quality ingredients and rich flavors.
+          </p>
+        </div>
+
+        <!-- 3-Panel Peeking Restaurant Carousel (Full-Bleed, Equal Height, Half-Cropped Sides) -->
+        <div class="relative w-full overflow-hidden">
+          <div class="w-full md:w-[130%] md:-ml-[15%] grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Left Peeking Slide -->
+            <div class="hidden md:block md:col-span-3 relative h-[320px] lg:h-[420px] overflow-hidden bg-light-surface-container">
+              <img id="carousel-left-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCFSKsvCe917qo7xBrJFwwqxawGjvXX93LQgSMaf9-1-RK5y3O_NbbZasjFt9i_4cRRFwQc7VTmKiPPx3hPCMTRX1d51Skv-lU6m4ayRrfgxRiLtWiocdaZHzRzZgIOSrvAZ_TY_4FlRqtVmGlHBnwsj3ZygN7fgDahmssIMSxl_WbKnX-2ao4HvI6Ae832lE7_2mdHWL-N2sQuuEcBpQ2sWqaD_0MmSK5B6i1TBXmPumuwSr5p83KYHl0qgI4I" alt="Warm candlelit oriental tea and coffee table" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-light-scrim/50"></div>
+            </div>
+
+            <!-- Center Active Restaurant Slide -->
+            <div class="md:col-span-6 relative h-[320px] lg:h-[420px] overflow-hidden bg-light-surface-container">
+              <img id="carousel-center-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB6k-6P46OsKv9KIFaHRsgZzYWuTGEvJcOJmYqarq38AjrVwHV5MenZUTCzAHES78O2hNPQK-4Gnk2qLOWRq6dM4IgcZSJdm6Of_NULgi19TPmVFPfHPv9L3K0PIPS9w9GgbKWYJCmxDRozzGKVc9lYih_FLAmHNU_qLQ2Doewajk_XgDpO-gPPVGXR5-jrPsZi4JGbK80rB3ecCyJwi1j_xTRWGrt1vrxXo-GAMqIyzjk2sqISYkXJhHydCg" alt="Fine dining restaurant interior with arched windows and marble bar" class="w-full h-full object-cover transition-opacity duration-surface-enter">
+            </div>
+
+            <!-- Right Peeking Slide -->
+            <div class="hidden md:block md:col-span-3 relative h-[320px] lg:h-[420px] overflow-hidden bg-light-surface-container">
+              <img id="carousel-right-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB2Wiz0eZ5k3pz2Q7qqtlld5aHDKZio12e06KjWOCziYaT_-hLs-S0sjrWPIdrI1M--nOxvnuc50wi9QM21gXtMWwcacxmdyzaxqiHD_ZJHk2jS3iIpoz0FRK9Ppr2HatWbVpLS4_l8VKMFZIGNyDvyp7YWCwqwAgk_lFMkOK6Nzjvn0rOLMuEhomHUhcmNSwTDVllBgywrS64h_8UpdF3BzzlhD_FpbeSCFKOB94U_5vzfK_H8FPIxOFMuin80lpA" alt="Fresh Italian pasta dish at Sicilia restaurant" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-light-scrim/60 flex items-center justify-start pl-gutter-xl">
+                <span data-design-text-token="headline-lg" class="font-display text-headline-lg text-light-inverse-on-surface italic">Sicilia</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left / Right Carousel Controls -->
+          <button id="restaurant-prev" type="button" aria-label="Previous restaurant" class="absolute left-gutter-lg top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center text-light-inverse-on-surface bg-light-scrim/40 hover:bg-light-scrim/65 rounded-full transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-md">chevron_left</span>
+          </button>
+          <button id="restaurant-next" type="button" aria-label="Next restaurant" class="absolute right-gutter-lg top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center text-light-inverse-on-surface bg-light-scrim/40 hover:bg-light-scrim/65 rounded-full transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-title-md">chevron_right</span>
+          </button>
+        </div>
+
+        <!-- Caption Below Carousel -->
+        <div class="max-w-xl mx-auto px-page-margin text-center mt-gutter-lg">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+            Our restaurants accommodate romantic dinners and large group gatherings.<br>
+            Dietary adjustments available upon request.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 2: Bar Experiences -->
+      <section class="w-full pb-section">
+        <div class="max-w-3xl mx-auto px-page-margin text-center flex flex-col items-center gap-gutter-md mb-gutter-xl">
+          <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            Bar Experiences
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-2xl">
+            Discover signature cocktails and premium classic drinks at our beachfront and indoor bars, where every sip invites you to enjoy flavorful infusions and creative twists in distinct, vibrant atmospheres throughout your stay.
+          </p>
+        </div>
+
+        <!-- Two Side-by-Side Bar Cards -->
+        <div class="relative max-w-6xl mx-auto px-page-margin">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Bar Card 1: Romance Bar -->
+            <!-- COMPONENT: card-interactive -->
+            <a href="#romance-bar" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative block aspect-[4/3] overflow-hidden bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_flTsxPXElBJxfazOc3poStJgctjb8DKrsCvDhZXIa5UjkCbNvwB6AI62lOLCKx-UbmWfMBizs09txIbd6AWlUeSGDjATVIQ54tj8LIMMHM40zuJvbDWJZs04_G9D2EJDzj_t-VM46glv9rnLtY8ds_nQCyGjxpZ7ijJrka-xw95E-Z_XjQaG_J8suppcpVn4adg5fo9yP6IQhcaVQY2UKvxBWzB5woFdw2OGfuem2IoA8MaG" alt="Romance Bar cocktail with dried lime garnish on dark marble table" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="absolute inset-0 bg-light-scrim/45 flex flex-col items-center justify-center p-gutter-lg text-center">
+                <span data-design-text-token="headline-md" class="font-display text-headline-md tracking-widest uppercase text-light-inverse-on-surface">
+                  ROMANCE
+                </span>
+                <div class="flex items-center gap-gutter-sm mt-gutter-xs">
+                  <span class="w-8 h-px bg-light-inverse-on-surface/70"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-inverse-on-surface">BAR</span>
+                  <span class="w-8 h-px bg-light-inverse-on-surface/70"></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Bar Card 2: Poolside Bar -->
+            <!-- COMPONENT: card-interactive -->
+            <a href="#poolside-bar" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group relative block aspect-[4/3] overflow-hidden bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsoSdD4sYdLly59yiko9nMN8SxjvNW4V18XWzwMNqzW9Zls-kyIHu0389i7AYz6vqtqQG9tGVwUmwbXKZH1iJGqUofyoYfc5YnuLcZi_MBU9atd3eFQYes_1EEQroPtptTCJ4E7c0LQXltzn6Lkk8bj_f4ouKg4y56lL-e-tmA0WBx1hJ9UL1og7GVd6KTNIvqT8hDC-gqJrMx7aU_6B6yeKJ6dEW6mg35YG8vfd54g0Si5obK" alt="Poolside Bar overlooking shimmering turquoise swimming pool water" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <div class="absolute inset-0 bg-light-scrim/55 flex flex-col items-center justify-center p-gutter-lg text-center">
+                <span data-design-text-token="headline-md" class="font-display text-headline-md tracking-widest uppercase text-light-inverse-on-surface">
+                  POOLSIDE
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-light-inverse-on-surface mt-gutter-xs">
+                  BAR
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script data-stitch-original-script="992ad2cd2a656baf===../../images/experience_dining.jpg|||a07eb81d60d4e9ef===../../images/dining_carousel_right.jpg|||06d463c545a21961===../../images/dining_carousel_left.jpg">
+    (function () {
+      const slides = [
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrB6k-6P46OsKv9KIFaHRsgZzYWuTGEvJcOJmYqarq38AjrVwHV5MenZUTCzAHES78O2hNPQK-4Gnk2qLOWRq6dM4IgcZSJdm6Of_NULgi19TPmVFPfHPv9L3K0PIPS9w9GgbKWYJCmxDRozzGKVc9lYih_FLAmHNU_qLQ2Doewajk_XgDpO-gPPVGXR5-jrPsZi4JGbK80rB3ecCyJwi1j_xTRWGrt1vrxXo-GAMqIyzjk2sqISYkXJhHydCg', alt: 'Fine dining restaurant interior with arched windows and marble bar' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrB2Wiz0eZ5k3pz2Q7qqtlld5aHDKZio12e06KjWOCziYaT_-hLs-S0sjrWPIdrI1M--nOxvnuc50wi9QM21gXtMWwcacxmdyzaxqiHD_ZJHk2jS3iIpoz0FRK9Ppr2HatWbVpLS4_l8VKMFZIGNyDvyp7YWCwqwAgk_lFMkOK6Nzjvn0rOLMuEhomHUhcmNSwTDVllBgywrS64h_8UpdF3BzzlhD_FpbeSCFKOB94U_5vzfK_H8FPIxOFMuin80lpA', alt: 'Fresh Italian pasta dish at Sicilia restaurant' },
+        { src: 'https://lh3.googleusercontent.com/aida/ALJJyrCFSKsvCe917qo7xBrJFwwqxawGjvXX93LQgSMaf9-1-RK5y3O_NbbZasjFt9i_4cRRFwQc7VTmKiPPx3hPCMTRX1d51Skv-lU6m4ayRrfgxRiLtWiocdaZHzRzZgIOSrvAZ_TY_4FlRqtVmGlHBnwsj3ZygN7fgDahmssIMSxl_WbKnX-2ao4HvI6Ae832lE7_2mdHWL-N2sQuuEcBpQ2sWqaD_0MmSK5B6i1TBXmPumuwSr5p83KYHl0qgI4I', alt: 'Warm candlelit oriental tea and coffee table' }
+      ];
+      let currentIndex = 0;
+      const centerImg = document.getElementById('carousel-center-img');
+      const leftImg = document.getElementById('carousel-left-img');
+      const rightImg = document.getElementById('carousel-right-img');
+      const prevBtn = document.getElementById('restaurant-prev');
+      const nextBtn = document.getElementById('restaurant-next');
+
+      function updateCarousel() {
+        const len = slides.length;
+        const leftIdx = (currentIndex - 1 + len) % len;
+        const rightIdx = (currentIndex + 1) % len;
+        if (centerImg) {
+          centerImg.src = slides[currentIndex].src;
+          centerImg.alt = slides[currentIndex].alt;
+        }
+        if (leftImg) {
+          leftImg.src = slides[leftIdx].src;
+          leftImg.alt = slides[leftIdx].alt;
+        }
+        if (rightImg) {
+          rightImg.src = slides[rightIdx].src;
+          rightImg.alt = slides[rightIdx].alt;
+        }
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+          updateCarousel();
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          currentIndex = (currentIndex + 1) % slides.length;
+          updateCarousel();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
