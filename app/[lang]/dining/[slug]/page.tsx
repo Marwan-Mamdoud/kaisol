@@ -118,22 +118,9 @@ function VenueHeroSlider({
           </>
         )}
 
-        <div className="absolute inset-x-0 bottom-0 z-30">
-          <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full pb-8 md:pb-10 flex items-end justify-between gap-6">
-            <div className="min-w-0">
-              <p className="text-[11px] md:text-xs uppercase tracking-[0.3em] text-gold font-semibold mb-3">
-                {venueTag}
-              </p>
-              <h1 className="font-heading uppercase text-3xl sm:text-5xl md:text-6xl font-light text-cream leading-tight">
-                {venueName}
-              </h1>
-            </div>
-
-          </div>
-        </div>
       </div>
 
-      <div className="relative z-10 border-t border-gold">
+      <div className="relative z-10">
         <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 py-5 md:py-6 flex flex-col lg:flex-row lg:items-center gap-5">
           <div className="flex items-center justify-between gap-4 lg:w-auto lg:shrink-0">
             <a
@@ -156,7 +143,7 @@ function VenueHeroSlider({
                   aria-label={`Photo ${i + 1}`}
                   className={`relative h-14 md:h-16 aspect-video shrink-0 overflow-hidden rounded-none cursor-pointer transition-all duration-300 ${
                     i === photoIdx
-                      ? "ring-2 ring-gold opacity-100"
+                      ? "opacity-100"
                       : "opacity-50 hover:opacity-90"
                   }`}
                 >

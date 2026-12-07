@@ -42,9 +42,11 @@ export function VenueHeader({
 export function VenueSlider({
   venues,
   startIndex,
+  borderless = false,
 }: {
   venues: Venue[];
   startIndex: number;
+  borderless?: boolean;
 }) {
   const locale = useLocale();
   const trackRef = useRef<HTMLDivElement>(null);
@@ -81,7 +83,7 @@ export function VenueSlider({
             <a
               key={VENUE_SLUGS[vi]}
               href={`/${locale}/dining/${VENUE_SLUGS[vi]}`}
-              className="group relative block shrink-0 snap-start aspect-[4/3] w-[48vw] md:w-[calc(50%-8px)] overflow-hidden bg-cream border border-gold hover:border-gold transition-colors duration-500 rounded-none"
+              className={`group relative block shrink-0 snap-start aspect-[4/3] w-[48vw] md:w-[calc(50%-8px)] overflow-hidden bg-cream transition-colors duration-500 rounded-none ${borderless ? "" : "border border-gold hover:border-gold"}`}
             >
               <Image
                 src={venueGallery(vi)[0]}

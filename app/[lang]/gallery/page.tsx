@@ -35,7 +35,7 @@ function Frame({
       type="button"
       onClick={onOpen}
       aria-label={`Open photo ${index + 1}`}
-      className={`luxe-img-zoom group relative block w-full overflow-hidden bg-cream border border-gold hover:border-gold rounded-none transition-all duration-500 hover: cursor-pointer ${className}`}
+      className={`luxe-img-zoom group relative block w-full overflow-hidden bg-cream rounded-none transition-all duration-500 hover: cursor-pointer ${className}`}
     >
       <span className="relative block w-full h-full">
         <Image
@@ -212,19 +212,12 @@ export default function GalleryPage() {
           }}
         >
           {/* Top bar */}
-          <div className="flex items-center justify-between px-5 sm:px-8 md:px-12 py-4 md:py-5 border-b border-gold shrink-0">
-            <span className="font-heading text-xl md:text-2xl text-brand tabular-nums">
-              {String(selected + 1).padStart(2, "0")}
-              <span className="text-brand text-base md:text-lg">
-                {" "}
-                {t("viewer.of")} {total}
-              </span>
-            </span>
+          <div className="flex items-center justify-end px-5 sm:px-8 md:px-12 py-4 md:py-5 border-b border-gold shrink-0">
             <button
               type="button"
               onClick={close}
               aria-label={t("viewer.close")}
-              className="w-11 h-11 flex items-center justify-center border border-gold text-brand hover:bg-brand hover:text-brand hover:border-brand active:scale-95 transition-all duration-300 rounded-none cursor-pointer"
+              className="w-11 h-11 flex items-center justify-center text-brand hover:text-gold active:scale-95 transition-all duration-300 cursor-pointer"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -239,7 +232,7 @@ export default function GalleryPage() {
           >
             <div
               key={PHOTOS[selected]}
-              className="relative h-full w-full max-w-6xl border border-gold rounded-none overflow-hidden viewer-enter"
+              className="relative h-full w-full max-w-6xl rounded-none overflow-hidden viewer-enter"
               onClick={(e) => e.stopPropagation()}
             >
               <Image
@@ -257,7 +250,7 @@ export default function GalleryPage() {
                 step(-1);
               }}
               aria-label={t("viewer.prev")}
-              className="absolute start-3 sm:start-6 md:start-10 top-1/2 -translate-y-1/2 w-11 h-11 md:w-13 md:h-13 flex items-center justify-center bg-cream backdrop-blur border border-gold text-brand hover:bg-brand hover:text-brand active:scale-95 transition-all duration-300 rounded-none cursor-pointer z-10"
+              className="absolute start-3 sm:start-6 md:start-10 top-1/2 -translate-y-1/2 w-11 h-11 md:w-13 md:h-13 flex items-center justify-center text-brand hover:text-gold active:scale-95 transition-all duration-300 cursor-pointer z-10"
             >
               <svg className="w-5 h-5 rtl-flip" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -270,7 +263,7 @@ export default function GalleryPage() {
                 step(1);
               }}
               aria-label={t("viewer.next")}
-              className="absolute end-3 sm:end-6 md:end-10 top-1/2 -translate-y-1/2 w-11 h-11 md:w-13 md:h-13 flex items-center justify-center bg-cream backdrop-blur border border-gold text-brand hover:bg-brand hover:text-brand active:scale-95 transition-all duration-300 rounded-none cursor-pointer z-10"
+              className="absolute end-3 sm:end-6 md:end-10 top-1/2 -translate-y-1/2 w-11 h-11 md:w-13 md:h-13 flex items-center justify-center text-brand hover:text-gold active:scale-95 transition-all duration-300 cursor-pointer z-10"
             >
               <svg className="w-5 h-5 rtl-flip" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

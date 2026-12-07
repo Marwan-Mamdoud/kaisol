@@ -152,7 +152,7 @@ export default function OffersPage() {
         </section>
 
         {/* ============ HONEYMOON SPECIAL BENEFITS ============ */}
-        <section className="w-full py-16 sm:py-20 md:py-24 bg-[#EDE8E0] rounded-none overflow-hidden">
+        <section className="w-full py-16 sm:py-20 md:py-24 bg-gold/15 rounded-none overflow-hidden">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
               <div className="md:col-span-7 flex flex-col gap-5">
@@ -221,7 +221,7 @@ export default function OffersPage() {
         </section>
 
         {/* ============ TERMS & CONDITIONS ============ */}
-        <section className="w-full py-16 sm:py-20 md:py-24 bg-[#EDE8E0] rounded-none overflow-hidden">
+        <section className="w-full py-16 sm:py-20 md:py-24 bg-gold/15 rounded-none overflow-hidden">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
             <div className="flex flex-col gap-5">
               <h2 className="text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">

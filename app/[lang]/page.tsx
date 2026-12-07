@@ -8,7 +8,7 @@ import { useTranslations, useLocale } from "next-intl";
 import Header from "./components/Header";
 import { ROOM_SLUGS } from "./accommodation/roomSlugs";
 import { RESTAURANT_COUNT } from "./dining/diningSlugs";
-import { VenueSlider, VenueHeader } from "./components/VenueSlider";
+import { VenueSlider } from "./components/VenueSlider";
 import Footer from "./components/Footer";
 import Partners from "./components/Partners";
 import Reveal from "./components/Reveal";
@@ -381,6 +381,7 @@ export default function HomePage() {
   const bars = venues.slice(RESTAURANT_COUNT);
   const heroRef = useRef<HTMLElement>(null);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
+  const [testimonialTransition, setTestimonialTransition] = useState(true);
   const [parallax, setParallax] = useState(0);
   const toISODate = (d: Date) =>
     `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -421,7 +422,7 @@ export default function HomePage() {
 
   useEffect(() => {
     const id = setInterval(
-      () => setTestimonialIdx((i) => (i + 1) % TESTIMONIAL_IMAGES.length),
+      () => setTestimonialIdx((i) => i + 1),
       5000,
     );
     return () => clearInterval(id);
@@ -640,15 +641,25 @@ export default function HomePage() {
                 <Reveal variant="right" delay={200} y={40}>
                   <div className="relative w-full aspect-[4/3] lg:aspect-[16/10] bg-cream rounded-none overflow-hidden">
                     <div
-                      className="flex flex-nowrap h-full w-[300%] transition-transform duration-700 ease-out"
+                      className="flex flex-nowrap h-full w-[400%] ease-out"
                       style={{
-                        transform: `translateX(${locale === "ar" ? testimonialIdx * (100 / 3) : -(testimonialIdx * (100 / 3))}%)`,
+                        transform: `translateX(-${testimonialIdx * (100 / 4)}%)`,
+                        transition: testimonialTransition ? "transform 700ms ease-out" : "none",
+                      }}
+                      onTransitionEnd={() => {
+                        if (testimonialIdx === TESTIMONIAL_IMAGES.length) {
+                          setTestimonialTransition(false);
+                          setTestimonialIdx(0);
+                          requestAnimationFrame(() => {
+                            requestAnimationFrame(() => setTestimonialTransition(true));
+                          });
+                        }
                       }}
                     >
-                      {TESTIMONIAL_IMAGES.map((src) => (
+                      {[...TESTIMONIAL_IMAGES, TESTIMONIAL_IMAGES[0]].map((src, i) => (
                         <div
-                          key={src}
-                          className="flex-shrink-0 h-full w-1/3 relative"
+                          key={`${src}-${i}`}
+                          className="flex-shrink-0 h-full w-1/4 relative"
                         >
                           <Image
                             src={src}
@@ -671,7 +682,7 @@ export default function HomePage() {
                           className={`!h-2 !w-2 !min-w-0 !rounded-full shrink-0
        appearance-none border-0 p-0
        transition-all duration-300 cursor-pointer ${
-         i === testimonialIdx ? "bg-gold scale-125" : "bg-gold/50 hover:bg-gold"
+         i === testimonialIdx % TESTIMONIAL_IMAGES.length ? "bg-gold scale-125" : "bg-gold/50 hover:bg-gold"
        }`}
                         />
                       ))}
@@ -739,15 +750,19 @@ export default function HomePage() {
 
             {/* Restaurants */}
             <Reveal variant="right">
-              <VenueHeader label={diningT("restaurants.overline")} />
+              <h2 className="font-maginia font-normal text-2xl md:text-3xl text-gold mb-5 md:mb-6 text-center">
+                {diningT("restaurants.overline")}
+              </h2>
             </Reveal>
-            <VenueSlider venues={restaurants} startIndex={0} />
+            <VenueSlider venues={restaurants} startIndex={0} borderless />
 
             {/* Bars */}
             <Reveal variant="right" className="mt-6">
-              <VenueHeader label={diningT("bars.overline")} />
+              <h2 className="font-maginia font-normal text-2xl md:text-3xl text-gold mb-5 md:mb-6 text-center">
+                {diningT("bars.overline")}
+              </h2>
             </Reveal>
-            <VenueSlider venues={bars} startIndex={RESTAURANT_COUNT} />
+            <VenueSlider venues={bars} startIndex={RESTAURANT_COUNT} borderless />
 
           </div>
         </section>

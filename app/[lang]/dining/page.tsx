@@ -25,57 +25,59 @@ function RestaurantPeekingSlider({ venues }: { venues: Venue[] }) {
   const locale = useLocale();
   const [current, setCurrent] = useState(0);
   const len = venues.length;
-  const leftIdx = (current - 1 + len) % len;
-  const rightIdx = (current + 1) % len;
   const go = (d: number) => setCurrent((c) => (c + d + len) % len);
   const img = (i: number) => venueGallery(i)[0];
+  const at = (i: number) => (i + len) % len;
+  const slideWidth = 100 / len;
 
   return (
     <div className="relative w-full overflow-hidden max-w-[1600px] mx-auto">
-      <div className="w-full md:w-[130%] md:-ml-[15%] grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
-        {/* Left peeking slide */}
-        <a
-          href={`/${locale}/dining/${VENUE_SLUGS[leftIdx]}`}
-          className="hidden md:block md:col-span-3 relative h-[320px] lg:h-[420px] overflow-hidden bg-cream"
-        >
-          <Image src={img(leftIdx)} alt={venues[leftIdx].name} fill sizes="25vw" className="object-cover transition-all duration-700 ease-out" />
-          <div className="absolute inset-0 bg-brand/50 transition-opacity duration-700" />
-        </a>
+      <div
+        className="flex h-[320px] lg:h-[420px] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+        style={{
+          width: `${len * 100}%`,
+          transform: `translate3d(-${current * slideWidth}%, 0, 0)`,
+        }}
+      >
+        {venues.map((v, i) => {
+          const leftIdx = at(i - 1);
+          const rightIdx = at(i + 1);
+          return (
+            <div
+              key={VENUE_SLUGS[i]}
+              className="shrink-0 h-full"
+              style={{ width: `${slideWidth}%` }}
+            >
+              <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch h-full">
+                {/* Left peeking slide */}
+                <a
+                  href={`/${locale}/dining/${VENUE_SLUGS[leftIdx]}`}
+                  className="hidden md:block md:col-span-3 relative h-full overflow-hidden bg-cream"
+                >
+                  <Image src={img(leftIdx)} alt="" fill sizes="25vw" className="object-cover" />
+                  <div className="absolute inset-0 bg-brand/50" />
+                </a>
 
-        {/* Center active slide */}
-        <a
-          href={`/${locale}/dining/${VENUE_SLUGS[current]}`}
-          className="md:col-span-6 relative h-[320px] lg:h-[420px] overflow-hidden bg-cream"
-        >
-          <div
-            className="flex h-full transition-transform duration-700 ease-out"
-            style={{
-              width: `${len * 100}%`,
-              transform: `translateX(-${current * (100 / len)}%)`,
-            }}
-          >
-            {venues.map((v, i) => (
-              <div
-                key={VENUE_SLUGS[i]}
-                className="relative h-full shrink-0"
-                style={{ width: `${100 / len}%` }}
-              >
-                <Image src={img(i)} alt={v.name} fill sizes="50vw" className="object-cover transition-all duration-700 ease-out" />
+                {/* Center active slide */}
+                <a
+                  href={`/${locale}/dining/${VENUE_SLUGS[i]}`}
+                  className="md:col-span-6 relative h-full overflow-hidden bg-cream"
+                >
+                  <Image src={img(i)} alt={v.name} fill sizes="50vw" className="object-cover" />
+                </a>
+
+                {/* Right peeking slide */}
+                <a
+                  href={`/${locale}/dining/${VENUE_SLUGS[rightIdx]}`}
+                  className="hidden md:block md:col-span-3 relative h-full overflow-hidden bg-cream"
+                >
+                  <Image src={img(rightIdx)} alt="" fill sizes="25vw" className="object-cover" />
+                  <div className="absolute inset-0 bg-brand/60" />
+                </a>
               </div>
-            ))}
-          </div>
-        </a>
-
-        {/* Right peeking slide */}
-        <a
-          href={`/${locale}/dining/${VENUE_SLUGS[rightIdx]}`}
-          className="hidden md:block md:col-span-3 relative h-[320px] lg:h-[420px] overflow-hidden bg-cream"
-        >
-          <Image src={img(rightIdx)} alt={venues[rightIdx].name} fill sizes="25vw" className="object-cover transition-all duration-700 ease-out" />
-          <div className="absolute inset-0 bg-brand/60 flex items-center justify-start pl-8 transition-opacity duration-700">
-            <span className="font-heading text-4xl text-cream italic">{venues[rightIdx].name}</span>
-          </div>
-        </a>
+            </div>
+          );
+        })}
       </div>
 
       <button
@@ -109,7 +111,7 @@ export default function DiningPage() {
       <Header />
       <main className="w-full bg-cream overflow-x-clip">
         {/* ============ HERO ============ */}
-        <section className="relative w-full min-h-[340px] md:min-h-[400px] flex items-center justify-center overflow-hidden bg-cream rounded-none hero-glow no-dot">
+        <section className="relative w-full min-h-[520px] md:min-h-[640px] flex items-center justify-center overflow-hidden bg-cream rounded-none hero-glow no-dot">
           <div className="absolute inset-0">
             <Image
               src="/dining/Shrimpt-img.jpg"
@@ -139,13 +141,13 @@ export default function DiningPage() {
 
         {/* ============ RESTAURANTS ============ */}
         <section className="w-full py-16 sm:py-20 md:py-24 lg:py-28 bg-cream rounded-none overflow-hidden">
-          <div className="max-w-3xl mx-auto px-5 sm:px-6 md:px-12 text-center mb-8 md:mb-10">
+          <div className="max-w-4xl mx-auto px-5 sm:px-6 md:px-12 text-center mb-8 md:mb-10">
             <Reveal variant="left">
               <h2 className="font-maginia text-2xl md:text-3xl text-gold font-light mb-5 md:mb-6">
                 {t("restaurants.overline")}
               </h2>
             </Reveal>
-            <p className="text-sm sm:text-base md:text-lg text-brand font-light leading-relaxed max-w-2xl mx-auto mb-6">
+            <p className="text-sm sm:text-base md:text-lg text-brand font-light leading-relaxed max-w-4xl mx-auto mb-12 md:mb-16">
               Savor moments of connection in refined restaurants led by experienced chefs upholding authentic culinary techniques and cultural heritage. Each restaurant brings meticulously crafted dishes prepared with high-quality ingredients and rich flavors.
             </p>
           </div>
@@ -167,10 +169,10 @@ export default function DiningPage() {
                 Bar Experiences
               </h2>
             </Reveal>
-            <p className="text-sm sm:text-base md:text-lg text-brand font-light leading-relaxed max-w-3xl mx-auto mb-6">
+            <p className="text-sm sm:text-base md:text-lg text-brand font-light leading-relaxed max-w-3xl mx-auto mb-12 md:mb-16">
               Discover signature cocktails and premium classic drinks at our beachfront and indoor bars, where every sip invites you to enjoy flavorful infusions and creative twists in distinct, vibrant atmospheres throughout your stay.
             </p>
-            <VenueSlider venues={bars} startIndex={RESTAURANT_COUNT} />
+            <VenueSlider venues={bars} startIndex={RESTAURANT_COUNT} borderless />
           </div>
         </section>
 

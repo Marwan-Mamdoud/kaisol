@@ -234,16 +234,6 @@ export default function AccommodationPage() {
                       <p className="text-sm md:text-[15px] text-brand leading-relaxed mb-5 font-light">
                         {r.desc}
                       </p>
-                      <div className="flex flex-wrap gap-2 mb-7">
-                        {r.amenities.slice(0, 4).map((a) => (
-                          <span
-                            key={a}
-                            className="text-[10px] md:text-[11px] uppercase tracking-[0.14em] text-brand bg-gold/10 px-3 py-1.5"
-                          >
-                            {a}
-                          </span>
-                        ))}
-                      </div>
                       <div className="flex flex-col sm:flex-row sm:items-center gap-4">
                         <a
                           href={`/${locale}/accommodation/${ROOM_SLUGS[ri]}`}
