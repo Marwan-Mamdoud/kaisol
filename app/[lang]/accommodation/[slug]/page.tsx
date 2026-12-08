@@ -8,6 +8,7 @@ import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import Partners from "../../components/Partners";
 import Reveal from "../../components/Reveal";
+import ExploreCard from "../../components/ExploreCard";
 import { BOOKING_URL, ROOM_SLUGS, roomGallery } from "../roomSlugs";
 
 type Room = {
@@ -23,21 +24,11 @@ type Room = {
 
 function RoomHeroSlider({
   gallery,
-  roomName,
-  roomTag,
-  roomMeta,
   backHref,
-  backLabel,
-  bookLabel,
   homeHref,
 }: {
   gallery: string[];
-  roomName: string;
-  roomTag: string;
-  roomMeta: string;
   backHref: string;
-  backLabel: string;
-  bookLabel: string;
   homeHref: string;
 }) {
   const [photoIdx, setPhotoIdx] = useState(0);
@@ -83,7 +74,7 @@ function RoomHeroSlider({
             >
               <Image
                 src={src}
-                alt={`${roomName} — photo ${i + 1}`}
+                alt=""
                 fill
                 priority={i === 0}
                 sizes="100vw"
@@ -119,17 +110,6 @@ function RoomHeroSlider({
           </>
         )}
 
-        {/* Title overlay */}
-        <div className="absolute inset-x-0 bottom-0 z-30">
-          <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full pb-8 md:pb-10 flex items-end justify-between gap-6">
-            <div className="min-w-0">
-              <h1 className="font-heading uppercase text-3xl sm:text-5xl md:text-6xl font-light text-cream leading-tight">
-                {roomName}
-              </h1>
-            </div>
-          </div>
-        </div>
-
         {/* Navigation dots */}
         {gallery.length > 1 && (
           <div className="absolute inset-x-0 bottom-3 z-30 flex justify-center gap-1.5">
@@ -149,7 +129,7 @@ function RoomHeroSlider({
       </div>
 
       {/* Control row: back + book + thumbs */}
-      <div className="relative z-10 border-t border-gold">
+      <div className="relative z-10">
         <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 py-5 md:py-6 flex flex-col lg:flex-row lg:items-center gap-5">
           <div className="flex items-center justify-between gap-4 lg:w-auto lg:shrink-0">
             <a
@@ -198,17 +178,12 @@ export default function RoomDetailPage() {
         <RoomHeroSlider
           key={params.slug}
           gallery={gallery}
-          roomName={room.name}
-          roomTag={room.tag}
-          roomMeta={room.meta}
           backHref={`/${locale}/accommodation`}
-          backLabel={t("back")}
-          bookLabel={t("book")}
           homeHref={`/${locale}`}
         />
 
         {/* ============ DESCRIPTION + FACTS RIBBON ============ */}
-        <section className="w-full py-14 sm:py-18 md:py-24 bg-cream rounded-none">
+        <section className="w-full -mt-16 py-14 sm:py-18 md:py-24 bg-cream rounded-none">
           <div className="max-w-[1100px] mx-auto px-5 sm:px-6 md:px-12">
             <Reveal variant="down">
               <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10">
@@ -277,7 +252,7 @@ export default function RoomDetailPage() {
                 {t("similar")}
               </h2>
             </Reveal>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
               {similar.map((si, i) => {
                 const r = rooms[si];
                 return (
@@ -285,29 +260,14 @@ export default function RoomDetailPage() {
                     key={ROOM_SLUGS[si]}
                     variant={["left", "up", "right"][i] as "left" | "up" | "right"}
                     delay={i * 150}
+                    className="h-full"
                   >
-                    <a
+                    <ExploreCard
+                      img={r.img}
+                      title={r.name}
+                      desc={r.desc}
                       href={`/${locale}/accommodation/${ROOM_SLUGS[si]}`}
-                      className="luxe-card group block bg-cream border border-gold hover:border-gold rounded-none overflow-hidden h-full"
-                    >
-                      <div className="relative h-56 sm:h-64 bg-cream overflow-hidden">
-                        <Image
-                          src={r.img}
-                          alt={r.name}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-1000"
-                        />
-                      </div>
-                      <div className="p-6">
-                        <p className="text-[10px] uppercase tracking-[0.25em] text-gold font-semibold mb-2">
-                          {r.meta}
-                        </p>
-                        <h3 className="font-heading uppercase text-xl md:text-2xl text-brand font-normal group-hover:text-gold transition-colors duration-300">
-                          {r.name}
-                        </h3>
-                      </div>
-                    </a>
+                    />
                   </Reveal>
                 );
               })}

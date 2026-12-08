@@ -23,9 +23,9 @@ const IMG = {
   honeymoon: "/site-images/honeymall.png",
 };
 const TESTIMONIAL_IMAGES = [
-  "/gallary/photo-02.png",
-  IMG.essenceMain,
-  IMG.essenceInset,
+  "/gallary/photo-03.png",
+  "/gallary/photo-14.png",
+  "/gallary/photo-20.png",
 ];
 
 /* Client / award imagery for the marquee band */
@@ -381,7 +381,6 @@ export default function HomePage() {
   const bars = venues.slice(RESTAURANT_COUNT);
   const heroRef = useRef<HTMLElement>(null);
   const [testimonialIdx, setTestimonialIdx] = useState(0);
-  const [testimonialTransition, setTestimonialTransition] = useState(true);
   const [parallax, setParallax] = useState(0);
   const toISODate = (d: Date) =>
     `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -422,8 +421,8 @@ export default function HomePage() {
 
   useEffect(() => {
     const id = setInterval(
-      () => setTestimonialIdx((i) => i + 1),
-      5000,
+      () => setTestimonialIdx((i) => (i + 1) % TESTIMONIAL_IMAGES.length),
+      8000,
     );
     return () => clearInterval(id);
   }, []);
@@ -626,7 +625,7 @@ export default function HomePage() {
                   </div>
                 </Reveal>
                 <Reveal variant="up" delay={150}>
-                  <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-[1.12] md:leading-[1.08] tracking-tight">
+                  <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-[1.12] md:leading-[1.08] tracking-tight">
                     {t("essence.heading")}
                   </h2>
                 </Reveal>
@@ -638,28 +637,19 @@ export default function HomePage() {
               </div>
 
               <div className="lg:col-span-7 relative mt-6 lg:mt-0">
-                <Reveal variant="right" delay={200} y={40}>
+                <Reveal variant="up" delay={200} y={40}>
                   <div className="relative w-full aspect-[4/3] lg:aspect-[16/10] bg-cream rounded-none overflow-hidden">
-                    <div
-                      className="flex flex-nowrap h-full w-[400%] ease-out"
-                      style={{
-                        transform: `translateX(-${testimonialIdx * (100 / 4)}%)`,
-                        transition: testimonialTransition ? "transform 700ms ease-out" : "none",
-                      }}
-                      onTransitionEnd={() => {
-                        if (testimonialIdx === TESTIMONIAL_IMAGES.length) {
-                          setTestimonialTransition(false);
-                          setTestimonialIdx(0);
-                          requestAnimationFrame(() => {
-                            requestAnimationFrame(() => setTestimonialTransition(true));
-                          });
-                        }
-                      }}
-                    >
-                      {[...TESTIMONIAL_IMAGES, TESTIMONIAL_IMAGES[0]].map((src, i) => (
+                    {TESTIMONIAL_IMAGES.map((src, i) => {
+                      const isActive = i === testimonialIdx % TESTIMONIAL_IMAGES.length;
+                      return (
                         <div
-                          key={`${src}-${i}`}
-                          className="flex-shrink-0 h-full w-1/4 relative"
+                          key={src}
+                          aria-hidden={!isActive}
+                          className={`absolute inset-0 transition-[opacity,transform] duration-1000 ease-out motion-reduce:transition-none ${
+                            isActive
+                              ? "opacity-100 translate-y-0 z-10"
+                              : "opacity-0 translate-y-1 z-0 pointer-events-none"
+                          }`}
                         >
                           <Image
                             src={src}
@@ -669,24 +659,8 @@ export default function HomePage() {
                             className="object-cover rounded-none"
                           />
                         </div>
-                      ))}
-                    </div>
-                    {/* Brown (gold) navigation balls */}
-                    <div className="absolute bottom-4 end-4 flex gap-1.5 z-10">
-                      {TESTIMONIAL_IMAGES.map((_, i) => (
-                        <button
-                          key={i}
-                          type="button"
-                          aria-label={`Testimonial ${i + 1}`}
-                          onClick={() => setTestimonialIdx(i)}
-                          className={`!h-2 !w-2 !min-w-0 !rounded-full shrink-0
-       appearance-none border-0 p-0
-       transition-all duration-300 cursor-pointer ${
-         i === testimonialIdx % TESTIMONIAL_IMAGES.length ? "bg-gold scale-125" : "bg-gold/50 hover:bg-gold"
-       }`}
-                        />
-                      ))}
-                    </div>
+                      );
+                    })}
                   </div>
                 </Reveal>
               </div>
@@ -705,7 +679,7 @@ export default function HomePage() {
                       {t("suites.overline")}
                     </span>
                   </div>
-                  <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight">
+                  <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-tight">
                     {t("suites.heading")}
                   </h2>
                 </div>
@@ -736,9 +710,9 @@ export default function HomePage() {
                     {diningT("hero.eyebrow")}
                   </span>
                 </div>
-                <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight">
+                <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-tight">
                   {diningT("hero.titleA")}{" "}
-                  <span className="font-heading italic font-light text-gold">
+                  <span className="font-maginia font-normal text-gold">
                     {diningT("hero.titleB")}
                   </span>
                 </h2>
@@ -790,7 +764,7 @@ export default function HomePage() {
                         {t("honeymoon.overline")}
                       </span>
                     </div>
-                    <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight">
+                    <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-tight">
                       {t("honeymoon.heading")}
                     </h2>
                   </div>

@@ -84,7 +84,7 @@ export default function OffersPage() {
               className="object-cover anim-hero-bg"
             />
           </div>
-          <div className="relative z-10 max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pb-12 md:pb-16 pt-32">
+          <div className="relative z-10 hero-copy max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pb-12 md:pb-16 pt-32">
             <h1
               className="anim-hero-rise uppercase text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-cream leading-[1.02]"
               style={{ animationDelay: "200ms" }}
@@ -279,13 +279,13 @@ export default function OffersPage() {
                     />
                   </div>
                   <div className="flex flex-col flex-1 justify-between border border-t-0 border-gold p-5 gap-4">
-                    <div className="flex flex-col gap-2">
+                      <div className="flex flex-col gap-2">
                       <h3 className="font-heading text-lg md:text-xl text-brand uppercase">
-                        {card.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-brand font-light leading-relaxed">
-                        {card.desc}
-                      </p>
+                          {card.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-brand font-light leading-relaxed">
+                          {card.desc}
+                        </p>
                     </div>
                     <a
                       href={`/${locale}/${card.href}`}

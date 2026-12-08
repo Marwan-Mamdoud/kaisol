@@ -21,61 +21,184 @@ type Venue = {
   outdoor: string;
 };
 
-function RestaurantPeekingSlider({ venues }: { venues: Venue[] }) {
+const RESTAURANT_IMAGE_WIDTH = 700;
+const RESTAURANT_IMAGE_GAP = 10;
+const RESTAURANT_STEP = RESTAURANT_IMAGE_WIDTH + RESTAURANT_IMAGE_GAP;
+const RESTAURANT_CENTERING = RESTAURANT_IMAGE_WIDTH / 2 + RESTAURANT_IMAGE_GAP;
+const RESTAURANT_VIEWPORT_WIDTH = 2 * RESTAURANT_IMAGE_WIDTH + 2 * RESTAURANT_IMAGE_GAP;
+
+function RestaurantSingleSlider({ venues }: { venues: Venue[] }) {
   const locale = useLocale();
-  const [current, setCurrent] = useState(0);
   const len = venues.length;
-  const go = (d: number) => setCurrent((c) => (c + d + len) % len);
+  const [position, setPosition] = useState(len);
+  const [transitionEnabled, setTransitionEnabled] = useState(true);
+  const isRTL = locale === "ar";
+
   const img = (i: number) => venueGallery(i)[0];
-  const at = (i: number) => (i + len) % len;
-  const slideWidth = 100 / len;
+
+  const go = (d: number) =>
+    setPosition((p) => p + (isRTL ? -d : d));
+
+  const resetPosition = (nextPosition: number) => {
+    setTransitionEnabled(false);
+    setPosition(nextPosition);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => setTransitionEnabled(true));
+    });
+  };
+
+  const clonedVenues = Array.from({ length: 3 }, (_, copy) =>
+    venues.map((venue, originalIndex) => ({
+      venue,
+      originalIndex,
+      key: `${copy}-${VENUE_SLUGS[originalIndex] ?? originalIndex}`,
+    }))
+  ).flat();
+
+  const clonedLen = clonedVenues.length;
+  const trackStep = clonedLen > 0 ? 100 / clonedLen : 0;
+  const transform = `translate3d(${-position * trackStep}%, 0, 0)`;
 
   return (
-    <div className="relative w-full overflow-hidden max-w-[1600px] mx-auto">
+    <div className="relative h-[320px] w-full overflow-hidden rounded-none bg-cream">
       <div
-        className="flex h-[320px] lg:h-[420px] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+        className={`absolute inset-y-0 left-0 flex h-full will-change-transform ${
+          transitionEnabled
+            ? "transition-[transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            : "transition-none"
+        }`}
         style={{
-          width: `${len * 100}%`,
-          transform: `translate3d(-${current * slideWidth}%, 0, 0)`,
+          width: `${clonedLen * 100}%`,
+          direction: "ltr",
+          transform,
+        }}
+        onTransitionEnd={(event) => {
+          if (event.target !== event.currentTarget) return;
+          if (event.propertyName !== "transform") return;
+
+          if (position <= len - 1) {
+            resetPosition(position + len);
+          } else if (position >= len * 2 - 1) {
+            resetPosition(position - len);
+          }
         }}
       >
-        {venues.map((v, i) => {
-          const leftIdx = at(i - 1);
-          const rightIdx = at(i + 1);
+        {clonedVenues.map(({ venue, originalIndex, key }) => (
+          <a
+            key={key}
+            href={`/${locale}/dining/${VENUE_SLUGS[originalIndex]}`}
+            className="relative block h-full shrink-0 overflow-hidden bg-cream"
+            style={{ width: `${trackStep}%` }}
+          >
+            <Image
+              src={img(originalIndex)}
+              alt={venue.name}
+              fill
+              sizes="100vw"
+              className="object-cover"
+            />
+          </a>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        aria-label="Previous restaurant"
+        onClick={() => go(-1)}
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center text-cream bg-brand/40 hover:bg-brand/65 rounded-full transition-colors cursor-pointer"
+      >
+        <svg className="w-5 h-5 rtl-flip" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+      </button>
+      <button
+        type="button"
+        aria-label="Next restaurant"
+        onClick={() => go(1)}
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center text-cream bg-brand/40 hover:bg-brand/65 rounded-full transition-colors cursor-pointer"
+      >
+        <svg className="w-5 h-5 rtl-flip" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
+  );
+}
+
+function RestaurantPeekingSliderDesktop({ venues }: { venues: Venue[] }) {
+  const locale = useLocale();
+  const len = venues.length;
+  const [position, setPosition] = useState(len);
+  const [transitionEnabled, setTransitionEnabled] = useState(true);
+  const isRTL = locale === "ar";
+
+  const img = (i: number) => venueGallery(i)[0];
+
+  const go = (d: number) =>
+    setPosition((p) => p + (isRTL ? -d : d));
+
+  const resetPosition = (nextPosition: number) => {
+    setTransitionEnabled(false);
+    setPosition(nextPosition);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => setTransitionEnabled(true));
+    });
+  };
+
+  const transform = `translate3d(${
+    RESTAURANT_CENTERING - position * RESTAURANT_STEP
+  }px, 0, 0)`;
+
+  const clonedVenues = Array.from({ length: 3 }, (_, copy) =>
+    venues.map((venue, originalIndex) => ({
+      venue,
+      originalIndex,
+      key: `${copy}-${VENUE_SLUGS[originalIndex] ?? originalIndex}`,
+    }))
+  ).flat();
+
+  return (
+    <div
+      className="relative mx-auto h-[320px] lg:h-[420px] w-full overflow-hidden rounded-none bg-cream"
+      style={{ maxWidth: `${RESTAURANT_VIEWPORT_WIDTH}px` }}
+    >
+      <div
+        className={`absolute inset-y-0 left-0 flex h-full w-max will-change-transform ${
+          transitionEnabled
+            ? "transition-[transform] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            : "transition-none"
+        }`}
+        style={{
+          gap: `${RESTAURANT_IMAGE_GAP}px`,
+          direction: "ltr",
+          transform,
+        }}
+        onTransitionEnd={(event) => {
+          if (event.target !== event.currentTarget) return;
+          if (event.propertyName !== "transform") return;
+
+          if (position <= len - 1) {
+            resetPosition(position + len);
+          } else if (position >= len * 2 - 1) {
+            resetPosition(position - len);
+          }
+        }}
+      >
+        {clonedVenues.map(({ venue, originalIndex, key }, clonedIndex) => {
+          const isSideImage =
+            clonedIndex === position - 1 || clonedIndex === position + 1;
+
           return (
-            <div
-              key={VENUE_SLUGS[i]}
-              className="shrink-0 h-full"
-              style={{ width: `${slideWidth}%` }}
+            <a
+              key={key}
+              href={`/${locale}/dining/${VENUE_SLUGS[originalIndex]}`}
+              className="relative block h-full shrink-0 overflow-hidden bg-cream"
+              style={{ width: `${RESTAURANT_IMAGE_WIDTH}px` }}
             >
-              <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch h-full">
-                {/* Left peeking slide */}
-                <a
-                  href={`/${locale}/dining/${VENUE_SLUGS[leftIdx]}`}
-                  className="hidden md:block md:col-span-3 relative h-full overflow-hidden bg-cream"
-                >
-                  <Image src={img(leftIdx)} alt="" fill sizes="25vw" className="object-cover" />
-                  <div className="absolute inset-0 bg-brand/50" />
-                </a>
-
-                {/* Center active slide */}
-                <a
-                  href={`/${locale}/dining/${VENUE_SLUGS[i]}`}
-                  className="md:col-span-6 relative h-full overflow-hidden bg-cream"
-                >
-                  <Image src={img(i)} alt={v.name} fill sizes="50vw" className="object-cover" />
-                </a>
-
-                {/* Right peeking slide */}
-                <a
-                  href={`/${locale}/dining/${VENUE_SLUGS[rightIdx]}`}
-                  className="hidden md:block md:col-span-3 relative h-full overflow-hidden bg-cream"
-                >
-                  <Image src={img(rightIdx)} alt="" fill sizes="25vw" className="object-cover" />
-                  <div className="absolute inset-0 bg-brand/60" />
-                </a>
-              </div>
-            </div>
+              <Image
+                src={img(originalIndex)}
+                alt={venue.name}
+                fill
+                sizes={`${RESTAURANT_IMAGE_WIDTH}px`}
+                className={`object-cover ${isSideImage ? "opacity-50" : ""}`}
+              />
+            </a>
           );
         })}
       </div>
@@ -86,7 +209,7 @@ function RestaurantPeekingSlider({ venues }: { venues: Venue[] }) {
         onClick={() => go(-1)}
         className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center text-cream bg-brand/40 hover:bg-brand/65 rounded-full transition-colors cursor-pointer"
       >
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+        <svg className="w-5 h-5 rtl-flip" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
       </button>
       <button
         type="button"
@@ -94,9 +217,22 @@ function RestaurantPeekingSlider({ venues }: { venues: Venue[] }) {
         onClick={() => go(1)}
         className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center text-cream bg-brand/40 hover:bg-brand/65 rounded-full transition-colors cursor-pointer"
       >
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+        <svg className="w-5 h-5 rtl-flip" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
       </button>
     </div>
+  );
+}
+
+function RestaurantPeekingSlider({ venues }: { venues: Venue[] }) {
+  return (
+    <>
+      <div className="lg:hidden">
+        <RestaurantSingleSlider venues={venues} />
+      </div>
+      <div className="hidden lg:block">
+        <RestaurantPeekingSliderDesktop venues={venues} />
+      </div>
+    </>
   );
 }
 
@@ -111,7 +247,7 @@ export default function DiningPage() {
       <Header />
       <main className="w-full bg-cream overflow-x-clip">
         {/* ============ HERO ============ */}
-        <section className="relative w-full min-h-[520px] md:min-h-[640px] flex items-center justify-center overflow-hidden bg-cream rounded-none hero-glow no-dot">
+        <section className="relative w-full min-h-[62vh] md:min-h-[68vh] flex flex-col justify-end overflow-hidden bg-cream rounded-none hero-glow no-dot">
           <div className="absolute inset-0">
             <Image
               src="/dining/Shrimpt-img.jpg"
@@ -122,16 +258,16 @@ export default function DiningPage() {
               className="object-cover anim-hero-bg"
             />
           </div>
-          <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 md:px-12 w-full text-center py-16 md:py-24">
+          <div className="relative z-10 hero-copy max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pb-12 md:pb-16 pt-32">
             <h1
-              className="anim-hero-rise text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-cream leading-[1.02]"
+              className="anim-hero-rise uppercase text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-cream leading-[1.02]"
               style={{ animationDelay: "200ms" }}
             >
               <span className="font-heading font-light">Dine at</span>{" "}
               <span className="font-maginia">KaiSol</span>
             </h1>
             <p
-              className="anim-hero-rise mt-6 md:mt-8 mb-5 text-base sm:text-lg md:text-xl text-white font-light max-w-3xl mx-auto"
+              className="anim-hero-rise text-sm sm:text-base md:text-lg text-cream max-w-2xl mx-auto font-light mt-5 leading-relaxed"
               style={{ animationDelay: "350ms" }}
             >
               {t("hero.pageSubtitle")}

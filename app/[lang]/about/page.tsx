@@ -153,7 +153,7 @@ export default function AboutPage() {
         </section>
 
         {/* ============ RESPONSIBILITY ============ */}
-        <section className="w-full py-16 sm:py-24 md:py-28 lg:py-32 bg-cream rounded-none overflow-hidden">
+        <section className="responsibility-section w-full py-16 sm:py-24 md:py-28 lg:py-32 bg-cream rounded-none overflow-hidden">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
             <div className="max-w-xl mb-10 md:mb-14">
               <Reveal variant="down">
@@ -171,7 +171,7 @@ export default function AboutPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
               {items.map((item, i) => (
                 <Reveal key={item.title} variant="fade" delay={i * 90} className="h-full">
-                  <article className="flex flex-col gap-4">
+                  <article className="flex min-w-0 flex-col gap-4">
                     <span className="w-10 h-10 shrink-0 text-gold flex items-center">
                       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.4} d={RESP_ICONS[i]} />

@@ -43,7 +43,7 @@ export default function Footer() {
   const companyLinks = [
     { label: t("careers"), href: "#" },
     { label: tNav("sustainability"), href: SUSTAINABILITY_URL },
-    { label: "Responsibility", href: "#" },
+    { label: "Responsibility", href: `/${locale}/responsibility` },
     { label: t("faqs"), href: "#" },
     { label: t("contactUs"), href: "#" },
     { label: t("privacyPolicy"), href: "#" },

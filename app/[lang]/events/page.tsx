@@ -47,7 +47,7 @@ export default function EventsPage() {
               className="object-cover anim-hero-bg"
             />
           </div>
-          <div className="relative z-10 max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pb-12 md:pb-16 pt-32">
+          <div className="relative z-10 hero-copy max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pb-12 md:pb-16 pt-32">
             <h1
               className="anim-hero-rise uppercase text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-cream leading-[1.02]"
               style={{ animationDelay: "200ms" }}
@@ -61,14 +61,14 @@ export default function EventsPage() {
             >
               {t("hero.subtitle")}
             </p>
-            <div className="anim-hero-rise mt-8" style={{ animationDelay: "500ms" }}>
+            {/* <div className="anim-hero-rise mt-8" style={{ animationDelay: "500ms" }}>
               <a
                 href={RESERVE_TEL}
                 className="luxe-btn luxe-shimmer inline-flex items-center justify-center gap-3 bg-gold hover:bg-gold-hover text-cream text-xs uppercase tracking-[0.25em] px-10 py-4 rounded-none"
               >
                 <span>{t("hero.cta")}</span>
               </a>
-            </div>
+            </div> */}
           </div>
         </section>
 

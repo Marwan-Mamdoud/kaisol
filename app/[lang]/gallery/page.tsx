@@ -114,21 +114,14 @@ export default function GalleryPage() {
               className="object-cover anim-hero-bg"
             />
           </div>
-          <div className="relative z-10 max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pb-12 md:pb-16 pt-32">
+          <div className="relative z-10 hero-copy max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pb-12 md:pb-16 pt-32">
             <h1
-              className="anim-hero-rise text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-white leading-[1.02] tracking-tight"
-              style={{ animationDelay: "200ms", textShadow: "0 2px 12px rgba(0,0,0,0.45)" }}
+              className="anim-hero-rise uppercase text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-cream leading-[1.02]"
+              style={{ animationDelay: "200ms" }}
             >
               <span className="font-heading font-light">EXPLORE</span>{" "}
               <span className="font-maginia">KAISOL</span>
             </h1>
-            <p
-              className="anim-hero-rise text-sm sm:text-base md:text-lg text-cream max-w-2xl mx-auto font-light mt-5 leading-relaxed"
-              style={{ animationDelay: "350ms" }}
-            >
-              {t("hero.subtitle")}
-            </p>
-
           </div>
         </section>
 

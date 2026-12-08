@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
 @theme inline {
+  --font-heading: var(--font-cormorant);
+  --font-body: var(--font-dm-sans);
+
   /* Brand palette — locked to four colors only */
   --color-cream: #EAE4D8;
   --color-warm-beige: #EAE4D8;
@@ -81,12 +84,11 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Amiri serif headings + Plex Sans Arabic body instead of Arial fallback */
 [dir="rtl"] body {
-  font-family: var(--font-body-ar), var(--font-body), Arial, Helvetica,
-    sans-serif;
+  font-family: var(--font-plex-arabic), Arial, Helvetica, sans-serif;
 }
 
 [dir="rtl"] .font-heading {
-  font-family: var(--font-heading-ar), var(--font-heading), Georgia, serif;
+  font-family: var(--font-amiri), Georgia, serif;
 }
 
 /* Letter-spacing fractures Arabic cursive joining — reset it everywhere.
@@ -102,7 +104,7 @@ h1, h2, h3, h4, h5, h6 {
 [dir="rtl"] h4,
 [dir="rtl"] h5,
 [dir="rtl"] h6 {
-  font-family: var(--font-heading-ar), var(--font-heading), Georgia, serif;
+  font-family: var(--font-amiri), Georgia, serif;
 }
 
 [dir="rtl"] h1,
@@ -112,6 +114,21 @@ h1, h2, h3, h4, h5, h6 {
 
 [dir="rtl"] p {
   line-height: 2;
+}
+
+[dir="rtl"] .responsibility-section h2,
+[dir="rtl"] .responsibility-section h3 {
+  line-height: 1.55;
+}
+
+[dir="rtl"] .responsibility-section p {
+  line-height: 1.9;
+}
+
+.responsibility-section h2,
+.responsibility-section h3,
+.responsibility-section p {
+  overflow-wrap: break-word;
 }
 
 /* Browsers fake-slant Arabic when no italic face exists — it harms the
@@ -183,7 +200,19 @@ h1, h2, h3, h4, h5, h6 {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(to top, rgba(71, 69, 68, 0.34), rgba(71, 69, 68, 0.06));
+  background: linear-gradient(
+    to top,
+    rgba(71, 69, 68, 0.62),
+    rgba(71, 69, 68, 0.24) 55%,
+    rgba(71, 69, 68, 0.08)
+  );
+}
+
+/* Readable hero copy over photographic backgrounds */
+.hero-copy {
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.55),
+    0 8px 28px rgba(0, 0, 0, 0.45);
 }
 
 /* ---------- Luxe home animations ---------- */
