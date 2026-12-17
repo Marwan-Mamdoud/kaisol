@@ -39,7 +39,7 @@ export default function EventsPage() {
         <section className="relative w-full min-h-[62vh] md:min-h-[68vh] flex flex-col justify-end overflow-hidden bg-cream rounded-none hero-glow">
           <div className="absolute inset-0">
             <Image
-              src="/event/image.png"
+              src="/heroes/events-hero.jpg"
               alt="KaiSol Romance Conference hall"
               fill
               priority

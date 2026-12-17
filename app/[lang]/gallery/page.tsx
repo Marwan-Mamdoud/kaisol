@@ -13,7 +13,7 @@ const PHOTOS: string[] = Array.from(
   (_, i) => `/gallary/photo-${String(i + 1).padStart(2, "0")}.png`
 );
 
-const HERO_BG = "/gallary/photo-08.png";
+const HERO_BG = "/heroes/gallery-hero.jpg";
 
 function Frame({
   src,

@@ -93,7 +93,7 @@ export default function Footer() {
                 id="newsletter"
                 className="relative scroll-mt-24 py-2"
               >
-                <h4 className="text-[11px] md:text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-3">
+                <h4 className="font-maginia font-normal text-[11px] md:text-xs uppercase tracking-[0.25em] text-gold mb-3 [-webkit-text-stroke:0.25pt_currentColor]">
                   Newsletter Signup
                 </h4>
                 <div className="relative group">
@@ -136,7 +136,7 @@ export default function Footer() {
             {/* Pages */}
             <Reveal variant="up" delay={200}>
               <div className="space-y-4">
-                <h4 className="text-[11px] md:text-xs uppercase tracking-[0.25em] text-gold font-medium">
+                <h4 className="font-maginia font-normal text-[11px] md:text-xs uppercase tracking-[0.25em] text-gold [-webkit-text-stroke:0.25pt_currentColor]">
                   {tLux("explore")}
                 </h4>
                 <ul className="space-y-2.5 text-xs md:text-sm text-brand font-light">
@@ -157,7 +157,7 @@ export default function Footer() {
              {/* Company */}
             <Reveal variant="up" delay={100}>
               <div className="space-y-4">
-                <h4 className="text-[11px] md:text-xs uppercase tracking-[0.25em] text-gold font-medium">
+                <h4 className="font-maginia font-normal text-[11px] md:text-xs uppercase tracking-[0.25em] text-gold [-webkit-text-stroke:0.25pt_currentColor]">
                   {t("contactUs")}
                 </h4>
                 <ul className="space-y-2.5 text-xs md:text-sm text-brand font-light">
@@ -178,14 +178,14 @@ export default function Footer() {
             </Reveal>
 
             {/* Contact */}
-            <Reveal variant="up" delay={300}>
+            <Reveal variant="up" delay={300} className="md:-ms-3">
               <div className="space-y-4">
-                <h4 className="text-[11px] md:text-xs uppercase tracking-[0.25em] text-gold font-normal">
+                <h4 className="font-maginia font-normal text-[11px] md:text-xs uppercase tracking-[0.25em] text-gold [-webkit-text-stroke:0.25pt_currentColor]">
                   {tLux("contactTitle")}
                 </h4>
                 <ul className="space-y-2.5 text-xs md:text-sm text-brand font-normal">
                    <li>
-                    <a href="https://maps.google.com/maps/place//data=!4m2!3m1!1s0x144d7dda48e0de4d:0x23a3fbadea75c2a9?entry=s&sa=X&ved=2ahUKEwiLiZ70z4mYAxW5hP0HHZh-AnAQ4kB6BAgWEAA&hl=en" className="flex items-start gap-1.5 text-brand hover:text-gold transition-colors break-all">
+                    <a href="https://maps.google.com/maps/place//data=!4m2!3m1!1s0x144d7dda48e0de4d:0x23a3fbadea75c2a9?entry=s&sa=X&ved=2ahUKEwiLiZ70z4mYAxW5hP0HHZh-AnAQ4kB6BAgWEAA&hl=en" className="flex items-start gap-1.5 text-brand hover:text-gold transition-colors break-words">
                      <svg className="w-4 h-4 text-brand shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z" />
                       <circle cx="12" cy="10" r="2.5" />
@@ -216,7 +216,7 @@ export default function Footer() {
             {/* Follow + App */}
             <Reveal variant="up" className="ml-2" delay={400}>
               <div className="space-y-4">
-                <h4 className="text-[11px] md:text-xs uppercase tracking-[0.25em] text-gold font-medium">
+                <h4 className="font-maginia font-normal text-[11px] md:text-xs uppercase tracking-[0.25em] text-gold [-webkit-text-stroke:0.25pt_currentColor]">
                   {t("followUs")}
                 </h4>
                 <div className="flex items-center gap-2.5">

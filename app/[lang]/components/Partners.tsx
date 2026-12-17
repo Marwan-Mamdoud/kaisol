@@ -22,12 +22,12 @@ export default function Partners() {
       <div className="absolute inset-0 bg-brand/70" />
       <div className="relative z-10 max-w-[900px] mx-auto px-5 sm:px-6 text-center">
         <Reveal variant="up" delay={150}>
-          <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light text-cream leading-tight mt-3">
+          <h2 className="font-maginia font-normal uppercase text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-cream leading-tight mt-3">
             {t("heading")}
           </h2>
         </Reveal>
         <Reveal variant="fade" delay={300}>
-          <p className="text-sm sm:text-base md:text-lg text-cream font-light mt-4 max-w-2xl mx-auto">
+          <p className="font-body font-extralight text-sm sm:text-base md:text-lg text-cream mt-4 max-w-2xl mx-auto">
             {t("sub")}
           </p>
         </Reveal>
@@ -37,13 +37,13 @@ export default function Partners() {
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="luxe-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gold hover:bg-gold-hover text-cream text-xs uppercase tracking-[0.25em] px-10 py-4 rounded-none"
+              className="luxe-btn w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gold hover:bg-gold-hover text-cream font-body font-extralight text-xs uppercase tracking-[0.25em] px-10 py-4 rounded-none"
             >
               <span>{t("cta")}</span>
             </a>
             <a
               href={`tel:${t("phone").replace(/\s/g, "")}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 text-cream hover:text-brand hover:bg-cream text-xs uppercase tracking-[0.2em] border border-cream hover:border-cream px-10 py-4 rounded-none transition-all duration-300"
+              className="luxe-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 text-cream hover:text-brand hover:bg-cream font-body font-extralight text-xs uppercase tracking-[0.2em] border border-cream hover:border-cream px-10 py-4 rounded-none transition-all duration-300"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 5c0 8 8 16 16 16l2-4-4-2-2 2c-2.5-1.2-5.8-4.5-7-7l2-2-2-4-5 1z" />

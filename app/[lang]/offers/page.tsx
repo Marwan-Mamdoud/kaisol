@@ -76,7 +76,7 @@ export default function OffersPage() {
         <section className="relative w-full min-h-[62vh] md:min-h-[68vh] flex flex-col justify-end overflow-hidden bg-cream rounded-none hero-glow">
           <div className="absolute inset-0">
             <Image
-              src="/gallary/photo-24.png"
+              src="/offers-new/hero.jpg"
               alt="Private jacuzzi overlooking the KaiSol resort"
               fill
               priority
@@ -89,35 +89,29 @@ export default function OffersPage() {
               className="anim-hero-rise uppercase text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-cream leading-[1.02]"
               style={{ animationDelay: "200ms" }}
             >
-              <span className="font-heading font-light">{t("hero.titleA")}</span>{" "}
-              <span className="font-maginia">{t("hero.titleB")}</span>
+              <span className="font-heading font-light block">{t("hero.titleA")}</span>
+              <span className="font-maginia block">{t("hero.titleB")}</span>
             </h1>
-            <p
-              className="anim-hero-rise text-sm sm:text-base md:text-lg text-cream max-w-2xl mx-auto font-light mt-5 leading-relaxed"
-              style={{ animationDelay: "350ms" }}
-            >
-              {t("hero.subtitle")}
-            </p>
           </div>
         </section>
 
         {/* ============ HONEYMOON HAVEN ============ */}
         <section className="w-full py-16 sm:py-20 md:py-28 bg-cream rounded-none overflow-hidden">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
-              <div className="md:col-span-6 grid grid-cols-2 gap-4">
-                <div className="relative aspect-[2/3] overflow-hidden bg-cream">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-stretch">
+              <div className="md:col-span-6 grid grid-cols-2 gap-4 h-full">
+                <div className="relative aspect-[2/3] md:aspect-auto md:h-full overflow-hidden bg-cream">
                   <Image
-                    src="/site-images/honeymall.png"
+                    src="/offers-new/honeymoon-left.png"
                     alt="Couple holding hands on the beach at sunset"
                     fill
                     sizes="(max-width: 768px) 50vw, 25vw"
                     className="object-cover"
                   />
                 </div>
-                <div className="relative aspect-[2/3] overflow-hidden bg-cream">
+                <div className="relative aspect-[2/3] md:aspect-auto md:h-full overflow-hidden bg-cream">
                   <Image
-                    src="/site-images/home-page-1.png"
+                    src="/offers-new/honeymoon-right.png"
                     alt="Bride in white sunhat overlooking turquoise Red Sea waters"
                     fill
                     sizes="(max-width: 768px) 50vw, 25vw"
@@ -131,7 +125,9 @@ export default function OffersPage() {
                   Honeymoon Haven
                 </span>
                 <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight">
-                  Your Dream Honeymoon Is Now A Reality
+                  Your Dream Honeymoon
+                  <br />
+                  Is Now A Reality
                 </h2>
                 <p className="text-[15px] sm:text-base md:text-lg text-brand font-light leading-relaxed">
                   From exotic views to romantic candlelight dinners, experience your dream romantic honeymoon haven and create memories that you will cherish for a lifetime while enjoying a world of unmatched luxury, serenity and exclusivity.
@@ -154,18 +150,20 @@ export default function OffersPage() {
         {/* ============ HONEYMOON SPECIAL BENEFITS ============ */}
         <section className="w-full py-16 sm:py-20 md:py-24 bg-gold/15 rounded-none overflow-hidden">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-stretch">
               <div className="md:col-span-7 flex flex-col gap-5">
-                <span className="text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">
+                <span className="ms-1 text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">
                   Honeymoon Special Benefits
                 </span>
-                <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight">
-                  Exclusive Perks for Your Stay
+                <h2 className="font-maginia font-normal uppercase text-3xl sm:text-4xl md:text-5xl text-brand leading-tight">
+                  Exclusive Perks for
+                  <br />
+                  Your Stay
                 </h2>
                 <ul className="flex flex-col gap-2 list-disc pl-5 text-brand">
                   {HONEYMOON_BENEFITS.map((b) => (
                     <li key={b}>
-                      <span className="text-sm md:text-[15px] font-light leading-relaxed">
+                      <span className="font-body font-extralight text-sm md:text-[15px] leading-relaxed">
                         {b}
                       </span>
                     </li>
@@ -173,11 +171,20 @@ export default function OffersPage() {
                 </ul>
               </div>
 
-              <div className="md:col-span-5">
-                <div className="relative aspect-square overflow-hidden bg-cream">
+              <div className="md:col-span-5 flex flex-col gap-4 md:h-full">
+                <div className="relative aspect-square md:aspect-auto md:flex-1 overflow-hidden bg-cream">
                   <Image
-                    src="/site-images/offers-page-2.jpg"
-                    alt="Couple clinking wine glasses against golden ocean sunset"
+                    src="/offers-new/perks-1.jpg"
+                    alt="Exclusive perks for your stay"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 42vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="relative aspect-square md:aspect-auto md:flex-1 overflow-hidden bg-cream">
+                  <Image
+                    src="/offers-new/perks-2.png"
+                    alt="Exclusive perks for your stay"
                     fill
                     sizes="(max-width: 768px) 100vw, 42vw"
                     className="object-cover"
@@ -193,9 +200,9 @@ export default function OffersPage() {
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
               {[
-                { img: "/site-images/wellness-page-2.png", label: "15% DISCOUNT IN SPA" },
-                { img: "/site-images/about-us-page-2.png", label: "15% DISCOUNT IN BEAUTY SALON" },
-                { img: "/site-images/event-page-6.png", label: "25% DISCOUNT ON THE LAUNDRY SERVICE" },
+                { img: "/offers-new/spa.jpg", label: "15% DISCOUNT IN SPA" },
+                { img: "/offers-new/salon.png", label: "15% DISCOUNT IN BEAUTY SALON" },
+                { img: "/offers-new/laundry.png", label: "25% DISCOUNT ON THE LAUNDRY SERVICE" },
               ].map((card) => (
                 <a
                   key={card.label}
@@ -291,10 +298,19 @@ export default function OffersPage() {
                       href={`/${locale}/${card.href}`}
                       className="inline-flex items-center gap-2 text-brand hover:text-gold transition-colors"
                     >
-                      <span className="text-[11px] uppercase tracking-[0.2em]">
+                      <span className="text-[11px] uppercase tracking-[0.2em] leading-none">
                         Explore
                       </span>
-                      <span aria-hidden="true">→</span>
+                      <svg
+                        aria-hidden="true"
+                        className="w-4 h-4 rtl-flip"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={1.5}
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                      </svg>
                     </a>
                   </div>
                 </article>

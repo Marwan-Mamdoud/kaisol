@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import Header from "../components/Header";
@@ -7,23 +8,164 @@ import Footer from "../components/Footer";
 import Partners from "../components/Partners";
 import Reveal from "../components/Reveal";
 
-const BOOKING_URL = "https://bookings.kaisolhotels.com/105902";
+type Category = {
+  title: string;
+  desc: string;
+  treatments: string[];
+};
 
-/* Stroke icons for the spa menu cards, index-aligned with Wellness.experiences.items */
-const EXPERIENCE_ICONS = [
-  // massage — hands / care
-  "M12 20.5s-7-4.6-7-9.4A4.1 4.1 0 0112 9a4.1 4.1 0 017 2.1c0 4.8-7 9.4-7 9.4z",
-  // sauna — heat
-  "M12 3a2 2 0 00-2 2v8.4a4 4 0 104 0V5a2 2 0 00-2-2zM12 8v6",
-  // spa — droplet
-  "M12 2.8l5.6 6.6a6.2 6.2 0 11-11.2 0z",
-  // gym — dumbbell
-  "M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11",
+const TAILORED_IMAGES = [
+  "/wellness/tailored-1.png",
+  "/wellness/tailored-2.jpg",
+  "/wellness/tailored-3.jpg",
+  "/wellness/tailored-4.jpg",
+  "/wellness/tailored-5.jpg",
+  "/wellness/tailored-6.jpg",
 ];
+
+const CATEGORY_IMAGES = [
+  "/wellness/massage.jpg",
+  "/wellness/facials.jpg",
+  "/wellness/sauna.jpg",
+  "/wellness/hammam.jpg",
+  "/wellness/spa-rituals.jpg",
+];
+
+function SpaCarousel({ categories }: { categories: Category[] }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [openIdx, setOpenIdx] = useState<number | null>(null);
+
+  const onScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let idx = 0;
+    let best = Infinity;
+    Array.from(track.children).forEach((child, i) => {
+      const el = child as HTMLElement;
+      const c = el.offsetLeft + el.offsetWidth / 2;
+      const d = Math.abs(c - center);
+      if (d < best) {
+        best = d;
+        idx = i;
+      }
+    });
+    setActive(idx);
+  };
+
+  const scrollToCard = (i: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.children[i] as HTMLElement | undefined;
+    if (!card) return;
+    const left = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+    track.scrollTo({ left, behavior: "smooth" });
+  };
+
+  return (
+    <div className="relative  w-full">
+      <div
+        ref={trackRef}
+        onScroll={onScroll}
+        className="relative flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar px-5 sm:px-6 md:px-12 py-2"
+      >
+        {categories.map((c, i) => (
+          <article
+            key={c.title}
+            onClick={() => setOpenIdx((v) => (v === i ? null : i))}
+            className={`group relative shrink-0 snap-center w-[85vw] sm:w-[420px] md:w-[480px] aspect-[3/4] overflow-hidden bg-cream cursor-pointer transition-opacity duration-500 ${
+              i === active ? "opacity-100" : "opacity-40 hover:opacity-70"
+            }`}
+            aria-label={c.title}
+          >
+            <Image
+              src={CATEGORY_IMAGES[i % CATEGORY_IMAGES.length]}
+              alt={c.title}
+              fill
+              sizes="(max-width: 640px) 85vw, 480px"
+              className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+            />
+
+            <div className="absolute inset-0 bg-gradient-to-t from-brand via-brand/45 to-brand/10 opacity-90 transition-opacity duration-500 group-hover:opacity-100" />
+
+            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 md:p-8 text-cream">
+              <h3 className="font-maginia text-2xl md:text-3xl uppercase leading-tight">
+                {c.title}
+              </h3>
+              <p className="mt-2 text-xs sm:text-sm font-light leading-relaxed text-cream/90 max-w-[38ch]">
+                {c.desc}
+              </p>
+
+              <div
+                className={`overflow-hidden transition-all duration-500 ${
+                  openIdx === i
+                    ? "max-h-56 opacity-100 mt-4"
+                    : "max-h-0 opacity-0 mt-0 group-hover:max-h-56 group-hover:opacity-100 group-hover:mt-4"
+                }`}
+              >
+                <ul className="max-h-52 overflow-y-auto no-scrollbar flex flex-wrap gap-x-3 gap-y-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-cream/85">
+                  {c.treatments.map((tr) => (
+                    <li key={tr} className="flex items-center gap-1.5">
+                      <span aria-hidden="true" className="w-1 h-1 shrink-0 bg-gold" />
+                      {tr}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <button
+  type="button"
+  aria-label="Previous"
+  onClick={() => scrollToCard(Math.max(0, active - 1))}
+  className="absolute left-2 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center text-accent-gold bg-transparent hover:bg-brand hover:text-cream rounded-full transition-colors duration-200 cursor-pointer"
+>
+  <svg
+    className="w-6 h-6 rtl-flip"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={1.5}
+      d="M15 19l-7-7 7-7"
+    />
+  </svg>
+</button>
+
+<button
+  type="button"
+  aria-label="Next"
+  onClick={() => scrollToCard(Math.min(categories.length - 1, active + 1))}
+  className="absolute right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center text-accent-gold bg-transparent hover:bg-brand hover:text-cream rounded-full transition-colors duration-200 cursor-pointer"
+>
+  <svg
+    className="w-6 h-6 rtl-flip"
+    fill="none"
+    stroke="currentColor"
+    viewBox="0 0 24 24"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth={1.5}
+      d="M9 5l7 7-7 7"
+    />
+  </svg>
+</button>
+    </div>
+  );
+}
 
 export default function WellnessPage() {
   const t = useTranslations("Wellness");
-  const items = t.raw("experiences.items") as { title: string; desc: string }[];
+  const categories = t.raw("spa.categories") as Category[];
 
   return (
     <>
@@ -33,21 +175,20 @@ export default function WellnessPage() {
         <section className="relative w-full min-h-[62vh] md:min-h-[68vh] flex flex-col justify-end overflow-hidden bg-cream rounded-none hero-glow">
           <div className="absolute inset-0">
             <Image
-              src="/site-images/wellness-page-1.jpg"
-              alt="Infinity pool overlooking the Red Sea at KaiSol"
+              src="/wellness/hero.jpg"
+              alt=""
               fill
               priority
               sizes="100vw"
-              className="object-cover anim-hero-bg"
+              className="object-cover object-top anim-hero-bg"
             />
           </div>
-          <div className="relative z-10 hero-copy max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pb-12 md:pb-16 pt-32">
+          <div className="relative z-10 max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pb-12 md:pb-16 pt-32">
             <h1
               className="anim-hero-rise uppercase text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-cream leading-[1.02]"
               style={{ animationDelay: "200ms" }}
             >
-              <span className="font-heading font-light">{t("hero.titleA")}</span>{" "}
-              <span className="font-maginia">{t("hero.titleB")}</span>
+              <span className="font-maginia">{t("hero.title")}</span>
             </h1>
             <p
               className="anim-hero-rise text-sm sm:text-base md:text-lg text-cream max-w-2xl mx-auto font-light mt-5 leading-relaxed"
@@ -59,11 +200,11 @@ export default function WellnessPage() {
         </section>
 
         {/* ============ INTRO ============ */}
-        <section className="w-full py-16 sm:py-20 md:py-28 bg-cream rounded-none">
+        <section className="w-full py-16 sm:py-20 md:py-24 bg-cream rounded-none">
           <div className="max-w-3xl mx-auto px-5 sm:px-6 text-center">
             <Reveal variant="up">
-              <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight">
-                {t("intro.heading")}
+              <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-tight">
+                {t("intro.overline")}
               </h2>
             </Reveal>
             <Reveal variant="up" delay={300}>
@@ -74,396 +215,109 @@ export default function WellnessPage() {
           </div>
         </section>
 
-        {/* ============ SPA ============ */}
-        {/* <section className="w-full py-16 sm:py-20 md:py-28 bg-cream border-y border-gold rounded-none overflow-hidden">
-          <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 xl:gap-24 items-center">
-              <div className="lg:col-span-6 relative pb-8 sm:pb-0">
-                <Reveal variant="left" y={40}>
-                  <div className="luxe-img-zoom group relative w-full aspect-[4/5] max-h-[560px] lg:max-h-none border border-gold bg-cream rounded-none overflow-hidden">
-                    <Image
-                      src="/site-images/wellness-page-2.png"
-                      alt="Indoor pool at the KaiSol spa"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover rounded-none group-hover:scale-105 transition-transform duration-1000"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-brand/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                  </div>
-                </Reveal>
-                <Reveal
-                  variant="right"
-                  delay={250}
-                  className="absolute -bottom-4 sm:-bottom-10 end-0 sm:end-auto ltr:sm:-left-10 rtl:sm:-right-10 w-3/5 aspect-[4/3] border-4 border-cream hidden sm:block rounded-none overflow-hidden bg-brand luxe-img-zoom group"
-                >
-                  <div className="relative w-full h-full">
-                    <Image
-                      src="/site-images/wellness-page-3.png"
-                      alt="Guest in a spa robe at KaiSol"
-                      fill
-                      sizes="60vw"
-                      className="object-cover rounded-none group-hover:scale-105 transition-transform duration-1000"
-                    />
-                  </div>
-                </Reveal>
-              </div>
-              <div className="lg:col-span-6 flex flex-col space-y-6 md:space-y-7">
-                <Reveal variant="right">
-                  <div className="flex items-center gap-4">
-                    <span className="text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">
-                      {t("experiences.overline")}
-                    </span>
-                    <span className="w-12 h-px bg-gold" />
-                  </div>
-                </Reveal>
-                <Reveal variant="right" delay={150}>
-                  <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight tracking-tight">
-                    {t("spa.heading")}
-                  </h2>
-                </Reveal>
-                <Reveal variant="right" delay={300}>
-                  <p className="text-brand text-[15px] sm:text-base md:text-lg font-light leading-relaxed">
-                    {t("spa.description")}
-                  </p>
-                </Reveal>
-                <Reveal variant="right" delay={450}>
-                  <div className="pt-4 border-t border-gold flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
-                    {[
-                      { l: t("experiences.items.0.title"), i: EXPERIENCE_ICONS[0] },
-                      { l: t("experiences.items.2.title"), i: EXPERIENCE_ICONS[2] },
-                      { l: t("experiences.items.1.title"), i: EXPERIENCE_ICONS[1] },
-                    ].map((s) => (
-                      <span
-                        key={s.l}
-                        className="inline-flex items-center gap-2.5 text-[11px] md:text-xs uppercase tracking-[0.2em] text-brand"
-                      >
-                        <svg
-                          className="w-4 h-4 text-gold shrink-0"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.5}
-                            d={s.i}
-                          />
-                        </svg>
-                        {s.l}
-                      </span>
-                    ))}
-                  </div>
-                </Reveal>
-              </div>
-            </div>
-          </div>
-        </section> */}
-
-        
-
-<section className="relative w-full overflow-hidden bg-[#D9D2C6] text-brand">
-  <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:min-h-[620px] lg:grid-cols-12">
-
-    {/* Main spa photograph */}
-    <Reveal
-      variant="zoom"
-      className="relative min-h-[320px] sm:min-h-[420px] lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:min-h-[620px]"
-    >
-      <div className="group absolute inset-0 overflow-hidden">
-        <Image
-          src="/site-images/wellness-page-2.png"
-          alt="Indoor pool at the KaiSol spa"
-          fill
-          priority={false}
-          sizes="(max-width: 1024px) 100vw, 58vw"
-          className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.035]"
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-t from-brand/30 via-transparent to-transparent lg:bg-gradient-to-r lg:from-brand/30 lg:via-transparent lg:to-transparent" />
-      </div>
-    </Reveal>
-
-    {/* Editorial content */}
-    <div className="relative z-10 flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-14 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:px-12 lg:py-16 xl:px-16">
-
-      <Reveal variant="left" delay={100}>
-        <h2 className="max-w-[12ch] font-heading text-4xl font-normal uppercase leading-[1.08] tracking-normal text-brand sm:text-5xl lg:text-5xl xl:text-6xl">
-          {t("spa.heading")}
-        </h2>
-      </Reveal>
-
-      <Reveal variant="left" delay={200}>
-        <p className="mt-6 max-w-md text-sm font-light leading-7 text-brand sm:text-base sm:leading-8">
-          {t("spa.description")}
-        </p>
-      </Reveal>
-
-      {/* Wellness features */}
-      <Reveal variant="up" delay={300}>
-        <div className="mt-9">
-          {[
-            { l: t("experiences.items.0.title"), i: EXPERIENCE_ICONS[0] },
-            { l: t("experiences.items.2.title"), i: EXPERIENCE_ICONS[2] },
-            { l: t("experiences.items.1.title"), i: EXPERIENCE_ICONS[1] },
-          ].map((s) => (
-            <div
-              key={s.l}
-              className="flex items-center gap-4 py-4"
-            >
-              <svg
-                className="h-[18px] w-[18px] shrink-0 text-gold"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={1.4}
-                  d={s.i}
-                />
-              </svg>
-
-              <span className="text-[10px] font-light uppercase leading-relaxed tracking-[0.16em] text-brand sm:text-[11px]">
-                {s.l}
-              </span>
-            </div>
-          ))}
-        </div>
-      </Reveal>
-
-    </div>
-  </div>
-</section>
-
-        {/* ============ GYM ============ */}
-        <section className="w-full py-16 sm:py-20 md:py-28 bg-cream rounded-none overflow-hidden">
-          <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-24 items-center">
-              {/* Image */}
-              <div className="lg:col-span-6">
-                <Reveal variant="left" y={40}>
-                  <div className="luxe-img-zoom group relative w-full aspect-[4/5] max-h-[560px] lg:max-h-none border border-gold bg-cream rounded-none overflow-hidden">
-                    <Image
-                      src="/gallary/photo-12.png"
-                      alt="KaiSol resort pool at night"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover rounded-none group-hover:scale-105 transition-transform duration-1000"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-brand/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-                  </div>
-                </Reveal>
-              </div>
-
-              {/* Text */}
-              <div className="lg:col-span-6 flex flex-col space-y-6 md:space-y-7 lg:ps-6">
-                <Reveal variant="right" delay={150}>
-                  <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight tracking-tight">
-                    {t("gym.heading")}
-                  </h2>
-                </Reveal>
-                <Reveal variant="right" delay={300}>
-                  <p className="text-brand text-[15px] sm:text-base md:text-lg font-light leading-relaxed">
-                    {t("gym.description")}
-                  </p>
-                </Reveal>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ============ EXPERIENCES / SPA MENU ============ */}
-        {/* <section className="w-full py-16 sm:py-20 md:py-28 bg-cream border-t border-gold rounded-none overflow-hidden">
-          <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
-            <Reveal variant="down">
-              <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
-                <div className="flex items-center justify-center gap-3 mb-3">
-                  <span className="w-8 h-px bg-gold" />
-                  <span className="text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">
-                    {t("intro.overline")}
-                  </span>
-                  <span className="w-8 h-px bg-gold" />
-                </div>
-                <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight">
-                  {t("experiences.heading")}
+        {/* ============ WELLNESS TAILORED TO YOU ============ */}
+        <section className="relative w-full overflow-hidden bg-gold/15 py-16 sm:py-20 md:py-24">
+          <div className="mx-auto max-w-[1400px] px-5 sm:px-8 md:px-12">
+            <Reveal variant="up" y={20}>
+              <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-start md:justify-between md:gap-12">
+                <h2 className="max-w-[16ch] font-maginia text-3xl font-normal uppercase leading-[1.12] text-brand sm:text-4xl md:text-5xl lg:text-6xl">
+                  {t("spa.heading")}
                 </h2>
-                <p className="text-sm sm:text-base text-brand font-light mt-4">
-                  {t("experiences.sub")}
+                <p className="max-w-md pb-1 text-sm leading-7 text-brand sm:text-base sm:leading-8 md:max-w-sm">
+                  {t("spa.description")}
                 </p>
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-              {items.map((item, i) => {
-                const imgs = [
-                  "/site-images/wellness-page-2.png",
-                  "/site-images/wellness-page-4.jpg",
-                  "/site-images/wellness-page-3.png",
-                  "/gallary/photo-12.png",
-                ];
-                const src = imgs[i % imgs.length];
+            <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-12">
+              {TAILORED_IMAGES.map((src, i) => {
+                const wide = [0, 3, 4].includes(i);
                 return (
                   <Reveal
-                    key={item.title}
-                    variant={(["left", "up", "up", "right"] as const)[i % 4]}
-                    delay={(i % 4) * 130}
+                    key={src}
+                    variant={(["left", "up", "right"] as const)[i % 3]}
+                    delay={(i % 2) * 120}
+                    className={
+                      wide
+                        ? "sm:col-span-2 lg:col-span-7"
+                        : "lg:col-span-5"
+                    }
                   >
-                    <article className="group relative aspect-[3/4] overflow-hidden bg-cream rounded-none">
+                    <div
+                      className={`group relative overflow-hidden bg-cream ${
+                        wide ? "aspect-[5/3] sm:aspect-[16/9]" : "aspect-[4/3]"
+                      }`}
+                    >
                       <Image
                         src={src}
-                        alt={item.title}
+                        alt=""
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-1000"
+                        sizes={
+                          wide
+                            ? "(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 58vw"
+                            : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 42vw"
+                        }
+                        className={`object-cover  transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04] ${i === 0 ? "object-bottom" : "object-center"}`}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-b from-brand/30 via-brand/30 to-transparent" />
-                      <div className="absolute inset-0 p-5 md:p-6 flex flex-col items-start text-cream">
-                        <span className="font-heading text-sm text-cream tracking-[0.2em] mb-3">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                        <span className="w-9 h-9 flex items-center justify-center bg-cream backdrop-blur-sm text-gold mb-4 group-hover:bg-gold group-hover:text-cream transition-all duration-500">
-                          <svg
-                            className="w-5 h-5"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={1.5}
-                              d={EXPERIENCE_ICONS[i % EXPERIENCE_ICONS.length]}
-                            />
-                          </svg>
-                        </span>
-                        <h3 className="font-heading uppercase text-xl md:text-2xl font-normal leading-tight mb-2">
-                          {item.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-cream font-light leading-relaxed max-w-[24ch]">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </article>
+                    </div>
                   </Reveal>
                 );
               })}
             </div>
           </div>
-        </section> */}
+        </section>
 
-<section className="relative w-full overflow-hidden bg-cream py-16 sm:py-20 md:py-24">
-  <div className="mx-auto max-w-[1400px] px-5 sm:px-8 md:px-12">
+        {/* ============ SPA SERVICES ============ */}
+        <section className="w-full py-16 sm:py-20 md:py-24 bg-cream rounded-none overflow-hidden">
+          <div className="max-w-3xl mx-auto px-5 sm:px-6 text-center mb-10 md:mb-14">
+            <Reveal variant="down">
+              <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-tight">
+                {t("spa.title")}
+              </h2>
+            </Reveal>
+            <Reveal variant="up" delay={150}>
+              <p className="text-sm sm:text-base text-brand font-light mt-4 leading-relaxed">
+                {t("spa.sub")}
+              </p>
+            </Reveal>
+          </div>
 
-    {/* Section introduction */}
-    <Reveal variant="up" y={20}>
-      <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between md:gap-12">
-        <div className="max-w-2xl">
-          <h2 className="max-w-[15ch] font-heading text-3xl font-normal uppercase leading-[1.12] text-brand sm:text-4xl md:text-5xl lg:text-6xl">
-            {t("experiences.heading")}
-          </h2>
-        </div>
-
-        <p className="max-w-md pb-1 text-sm leading-7 text-brand sm:text-base sm:leading-8 md:max-w-sm">
-          {t("experiences.sub")}
-        </p>
-      </div>
-    </Reveal>
-
-    {/* Asymmetrical image gallery */}
-    <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-12">
-      {items.map((item, i) => {
-        const imgs = [
-          "/site-images/wellness-page-2.png",
-          "/site-images/wellness-page-4.jpg",
-          "/site-images/wellness-page-3.png",
-          "/gallary/photo-12.png",
-        ];
-
-        const src = imgs[i % imgs.length];
-        const featured = i === 0 || i === 3;
-
-        return (
-          <Reveal
-            key={item.title}
-            variant={(["left", "up", "right", "up"] as const)[i % 4]}
-            delay={(i % 2) * 120}
-            className={
-              i === 0
-                ? "sm:col-span-2 lg:col-span-7"
-                : i === 1
-                  ? "lg:col-span-5 lg:pt-16"
-                  : i === 2
-                    ? "lg:col-span-5 lg:pb-12"
-                    : "lg:col-span-7"
-            }
-          >
-            <article className="group">
-              {/* Photography */}
-              <div
-                className={`relative overflow-hidden bg-cream ${
-                  featured
-                    ? "aspect-[5/3] sm:aspect-[16/9]"
-                    : "aspect-[4/3]"
-                }`}
-              >
-                <Image
-                  src={src}
-                  alt={item.title}
-                  fill
-                  sizes={
-                    i === 0 || i === 3
-                      ? "(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 58vw"
-                      : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 42vw"
-                  }
-                  className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-t from-brand via-brand/30 to-transparent opacity-90 transition-opacity duration-500 group-hover:opacity-100" />
-
-                {/* Image caption */}
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 md:p-8">
-                  <div className="mb-3 flex items-center gap-3">
-                    <span className="h-px w-8 bg-gold transition-all duration-500 group-hover:w-14" />
-                  </div>
-
-                  <h3 className="max-w-[18ch] font-heading text-xl font-normal uppercase leading-tight text-cream sm:text-2xl md:text-3xl">
-                    {item.title}
-                  </h3>
-                </div>
-              </div>
-
-              {/* Description below the image */}
-              <div className="flex items-start justify-between gap-5 border-b border-gold/40 py-4 sm:py-5">
-                <p className="max-w-md text-xs leading-6 text-brand sm:text-sm sm:leading-7">
-                  {item.desc}
-                </p>
-
-                <svg
-                  className="mt-1 h-4 w-4 shrink-0 text-gold transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M5 12h14m-6-6 6 6-6 6"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.4}
-                  />
-                </svg>
-              </div>
-            </article>
+          <Reveal variant="fade" delay={200}>
+            <SpaCarousel categories={categories} />
           </Reveal>
-        );
-      })}
-    </div>
+        </section>
 
-  </div>
-</section>
+        {/* ============ SALON + GYM ============ */}
+        <section className="w-full py-16 sm:py-20 md:py-24 bg-gold/15 rounded-none overflow-hidden">
+          <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+            {[
+              { key: "salon", img: "/wellness/salon.jpg" },
+              { key: "gym", img: "/wellness/gym.jpg" },
+            ].map((item) => (
+              <Reveal key={item.key} variant="up">
+                <article className="group flex flex-col h-full">
+                  <div className="relative w-full aspect-[4/3] overflow-hidden bg-cream">
+                    <Image
+                      src={item.img}
+                      alt=""
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                    />
+                  </div>
+                  <div className="pt-5">
+                    <h3 className="font-maginia uppercase text-xl md:text-2xl text-brand">
+                      {t(`${item.key}.heading`)}
+                    </h3>
+                    <p className="text-sm text-brand font-light leading-relaxed mt-2">
+                      {t(`${item.key}.description`)}
+                    </p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </section>
 
         <Partners />
       </main>

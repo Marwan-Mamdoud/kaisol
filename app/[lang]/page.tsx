@@ -54,49 +54,6 @@ type Venue = {
   outdoor: string;
 };
 
-function Stepper({
-  value,
-  min,
-  max,
-  onChange,
-  label,
-}: {
-  value: number;
-  min: number;
-  max: number;
-  onChange: (v: number) => void;
-  label: string;
-}) {
-  return (
-    <div>
-      <span className="mb-1.5 block text-sm uppercase tracking-[0.2em] text-gold">
-        {label}
-      </span>
-      <div className="flex items-center gap-2 md:gap-3">
-        <button
-          type="button"
-          aria-label={`decrease ${label}`}
-          onClick={() => onChange(Math.max(min, value - 1))}
-          className="w-6 h-6 md:w-6 md:h-6 shrink-0 inline-flex items-center justify-center border border-gold bg-transparent text-gold hover:bg-gold hover:text-cream active:scale-95 transition-all duration-300 rounded-none cursor-pointer text-sm leading-none"
-        >
-          <span className="-translate-y-px">−</span>
-        </button>
-        <span className="min-w-[2ch] text-center text-sm tabular-nums text-brand">
-          {value}
-        </span>
-        <button
-          type="button"
-          aria-label={`increase ${label}`}
-          onClick={() => onChange(Math.min(max, value + 1))}
-          className="w-6 h-6 md:w-6 md:h-6 shrink-0 flex items-center justify-center border border-gold bg-transparent text-gold hover:bg-gold hover:text-cream active:scale-95 transition-all duration-300 rounded-none cursor-pointer text-sm leading-none"
-        >
-          <span className="-translate-y-px">+</span>
-        </button>
-      </div>
-    </div>
-  );
-}
-
 function RoomsCarousel({ rooms }: { rooms: Room[] }) {
   const locale = useLocale();
   const [idx, setIdx] = useState(0);
@@ -372,6 +329,82 @@ function RoomsCarousel({ rooms }: { rooms: Room[] }) {
   );
 }
 
+function BookingSelect({
+  value,
+  onChange,
+  options,
+  suffix,
+  singular,
+  ariaLabel,
+}: {
+  value: number;
+  onChange: (v: number) => void;
+  options: number[];
+  suffix: string;
+  singular: string;
+  ariaLabel: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-label={ariaLabel}
+        aria-expanded={open}
+        className="w-full flex items-center justify-center gap-2 bg-transparent text-center text-sm uppercase tracking-[0.12em] text-brand outline-none cursor-pointer py-2.5"
+      >
+        <span>{value} {value === 1 ? singular : suffix}</span>
+        <svg
+          className={`w-3 h-3 shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          fill="currentColor"
+          viewBox="0 0 20 20"
+          aria-hidden="true"
+        >
+          <path d="M5 8l5 5 5-5H5z" />
+        </svg>
+      </button>
+      {open && (
+        <ul
+          role="listbox"
+          aria-label={ariaLabel}
+          className="absolute inset-x-0 bottom-full mb-2 z-50 bg-cream border border-gold shadow-xl py-1 max-h-52 overflow-auto"
+        >
+          {options.map((n) => (
+            <li key={n}>
+              <button
+                type="button"
+                role="option"
+                aria-selected={n === value}
+                onClick={() => {
+                  onChange(n);
+                  setOpen(false);
+                }}
+                className={`w-full text-center text-sm uppercase tracking-[0.12em] px-2 py-2 cursor-pointer transition-colors ${
+                  n === value ? "bg-gold text-cream" : "text-brand hover:bg-gold/15"
+                }`}
+              >
+                {n} {n === 1 ? singular : suffix}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export default function HomePage() {
   const t = useTranslations("Home.luxe");
   const diningT = useTranslations("Dining");
@@ -472,13 +505,16 @@ export default function HomePage() {
             className="absolute inset-0 will-change-transform"
             style={{ transform: `translateY(${parallax * 120}px)` }}
           >
-            <Image
-              src={IMG.hero}
-              alt="KaiSol Romance Resort beachfront, Sahl Hasheesh"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover anim-hero-bg"
+            <video
+              className="absolute inset-0 h-full w-full object-cover anim-hero-bg"
+              src="/REEL.mp4"
+              poster={IMG.hero}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label="KaiSol Romance Resort beachfront, Sahl Hasheesh"
             />
           </div>
 
@@ -495,29 +531,35 @@ export default function HomePage() {
           {/* Compact floating booking strip */}
           <div
             id="booking-console"
-            className="anim-hero-rise relative z-20 mx-auto w-full max-w-[900px] px-4 pb-6 sm:px-6 md:pb-8"
+            className="anim-hero-rise relative z-20 mx-auto w-full max-w-[460px] px-4 pb-6 sm:px-6 md:pb-8"
             style={{ animationDelay: "450ms" }}
           >
             <form
               onSubmit={(e) => e.preventDefault()}
-              className="flex flex-col items-center gap-1.5 md:grid md:grid-cols-[1.4fr_1fr_1fr_auto] md:gap-0 md:items-stretch items-center bg-transparent md:bg-cream/85 md:border md:border-gold"
+              className="flex flex-col items-stretch gap-[3px] bg-transparent"
             >
               {/* Check-in */}
-              <div className="col-span-2 md:col-span-1 w-[240px] md:w-auto min-w-0 bg-cream/85 md:bg-transparent border border-gold md:border-0 md:border-e px-2 py-1 sm:px-4 relative">
-                <label className="mb-1 block text-sm uppercase tracking-[0.16em] text-gold">
-                  Arrival & Departure
-                </label>
+              <div className="w-full min-w-0 bg-cream/85 border border-gold px-3 py-1.5 sm:px-4 relative">
                 <button
                   type="button"
                   onClick={() => setShowCalendar((v) => !v)}
-                  className="w-full min-w-0 bg-transparent text-sm text-brand text-start outline-none cursor-pointer"
+                  aria-expanded={showCalendar}
+                  className="w-full min-w-0 bg-transparent text-sm uppercase tracking-[0.12em] text-brand text-center outline-none cursor-pointer py-2.5 inline-flex items-center justify-center gap-2"
                 >
-                  {toMMDDYYYY(checkin || tomorrowISO)} – {toMMDDYYYY(checkout)}
+                  <span>Arrival & Departure</span>
+                  <svg
+                    className={`w-3 h-3 shrink-0 transition-transform duration-300 ${showCalendar ? "rotate-180" : ""}`}
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 8l5 5 5-5H5z" />
+                  </svg>
                 </button>
                 {showCalendar && (
                   <div
                     ref={calendarRef}
-                    className="absolute left-0 bottom-full z-50 mb-2 bg-cream border border-gold p-4 shadow-xl"
+                    className="absolute inset-x-0 bottom-full z-50 mb-2 bg-cream border border-gold p-4 shadow-xl"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">
@@ -558,10 +600,10 @@ export default function HomePage() {
                         month_grid: "w-full border-collapse",
                         weekdays: "flex",
                         weekday:
-                          "text-gold text-[10px] uppercase tracking-[0.2em] w-9 text-center font-semibold",
+                          "text-gold text-[10px] uppercase tracking-[0.2em] flex-1 text-center font-semibold",
                         week: "flex w-full mt-1",
-                        day: "w-9 h-9 text-center text-sm p-0 relative",
-                        day_button: "w-9 h-9 text-brand hover:bg-gold/20 transition-colors font-normal",
+                        day: "flex-1 h-8 text-center text-sm p-0 relative",
+                        day_button: "w-full h-8 text-brand hover:bg-gold/20 transition-colors font-normal",
                         selected: "bg-gold text-cream",
                         range_start: "bg-gold text-cream",
                         range_end: "bg-gold text-cream",
@@ -576,34 +618,36 @@ export default function HomePage() {
               </div>
 
               {/* Rooms + Adults */}
-              <div className="w-[240px] md:w-auto flex gap-1.5 md:contents">
-                <div className="flex-1 min-w-0 bg-cream/85 md:bg-transparent border border-gold md:border-0 md:border-e px-2 py-1 sm:px-4">
-                  <Stepper
-                    label={t("booking.nightsLabel")}
+              <div className="w-full flex gap-0 bg-cream/85 border border-gold">
+                <div className="flex-1 min-w-0 bg-transparent px-3 py-2 sm:px-4">
+                  <BookingSelect
                     value={roomsCount}
-                    min={1}
-                    max={10}
                     onChange={setRoomsCount}
+                    options={[1, 2, 3, 4, 5, 6]}
+                    suffix="Rooms"
+                    singular="Room"
+                    ariaLabel={t("booking.nightsLabel")}
                   />
                 </div>
-                <div className="flex-1 min-w-0 bg-cream/85 md:bg-transparent border border-gold md:border-0 md:border-e px-2 py-1 sm:px-4">
-                  <Stepper
-                    label={t("booking.adultsLabel")}
+                <div className="flex-1 min-w-0 bg-transparent border-s border-gold px-3 py-2 sm:px-4">
+                  <BookingSelect
                     value={adults}
-                    min={1}
-                    max={10}
                     onChange={setAdults}
+                    options={[1, 2, 3, 4, 5, 6]}
+                    suffix="Adults"
+                    singular="Adult"
+                    ariaLabel={t("booking.adultsLabel")}
                   />
                 </div>
               </div>
 
               {/* Booking action */}
-              <div className="col-span-2 md:col-span-1 w-[240px] md:w-auto min-w-0 bg-gold border border-gold px-2 py-1 sm:px-4 h-full">
+              <div className="w-full min-w-0 bg-gold border border-gold h-full">
                 <a
                   href={heroBookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="luxe-btn luxe-shimmer group flex min-h-full w-full items-center justify-center gap-2 bg-gold px-5 py-3 text-sm uppercase tracking-[0.16em] text-cream transition-colors duration-300 hover:bg-gold-hover md:min-w-[145px]"
+                  className="luxe-btn luxe-shimmer group flex min-h-full w-full items-center justify-center gap-2 bg-gold px-5 py-3.5 font-body font-extralight text-sm uppercase tracking-[0.16em] text-cream transition-colors duration-300 hover:bg-gold-hover md:min-w-[145px]"
                 >
                   <span>{t("booking.cta")}</span>
                 </a>
@@ -683,14 +727,6 @@ export default function HomePage() {
                     {t("suites.heading")}
                   </h2>
                 </div>
-                <a
-                  href={BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="luxe-btn inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-cream text-xs uppercase tracking-[0.2em] px-8 py-3.5 rounded-none w-fit shrink-0"
-                >
-                  <span>{t("suites.cta")}</span>
-                </a>
               </div>
             </Reveal>
             <Reveal variant="up" delay={200}>
@@ -712,7 +748,7 @@ export default function HomePage() {
                 </div>
                 <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-tight">
                   {diningT("hero.titleA")}{" "}
-                  <span className="font-maginia font-normal text-gold">
+                  <span className="font-maginia font-normal text-brand">
                     {diningT("hero.titleB")}
                   </span>
                 </h2>
@@ -731,7 +767,7 @@ export default function HomePage() {
             <VenueSlider venues={restaurants} startIndex={0} borderless />
 
             {/* Bars */}
-            <Reveal variant="right" className="mt-6">
+            <Reveal variant="right" className="mt-16 md:mt-24">
               <h2 className="font-maginia font-normal text-2xl md:text-3xl text-gold mb-5 md:mb-6 text-center">
                 {diningT("bars.overline")}
               </h2>
@@ -742,7 +778,7 @@ export default function HomePage() {
         </section>
 
         {/* ============ HONEYMOON HAVEN ============ */}
-        <section className="w-full py-16 sm:py-24 md:py-28 lg:py-36 bg-cream rounded-none overflow-hidden">
+        <section className="w-full pt-10 pb-16 sm:pt-14 sm:pb-24 md:pt-16 md:pb-28 lg:pt-20 lg:pb-36 bg-cream rounded-none overflow-hidden">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
               <div className="lg:col-span-6 relative order-2 lg:order-1">
@@ -764,7 +800,7 @@ export default function HomePage() {
                         {t("honeymoon.overline")}
                       </span>
                     </div>
-                    <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-tight">
+                    <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-tight whitespace-pre-line">
                       {t("honeymoon.heading")}
                     </h2>
                   </div>
@@ -775,7 +811,7 @@ export default function HomePage() {
                   </p>
                 </Reveal>
                 <Reveal variant="fade" delay={400}>
-                  <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+                  <div className="pt-8 md:pt-12 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
                     <a
                       href={`/${locale}/offers`}
                       className="luxe-btn bg-brand hover:bg-gold text-cream text-xs uppercase tracking-[0.2em] px-9 py-4 transition-colors text-center border border-brand hover:border-gold rounded-none"

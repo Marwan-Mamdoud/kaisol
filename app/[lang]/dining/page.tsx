@@ -250,7 +250,7 @@ export default function DiningPage() {
         <section className="relative w-full min-h-[62vh] md:min-h-[68vh] flex flex-col justify-end overflow-hidden bg-cream rounded-none hero-glow no-dot">
           <div className="absolute inset-0">
             <Image
-              src="/dining/Shrimpt-img.jpg"
+              src="/heroes/dining-hero.jpg"
               alt="KaiSol shrimp plate"
               fill
               priority

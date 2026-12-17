@@ -131,7 +131,7 @@ function VenueHeroSlider({
                 onClick={() => setPhotoIdx(i)}
                 aria-label={`Photo ${i + 1}`}
                 aria-pressed={i === photoIdx}
-                className={`h-2.5 w-2.5 rounded-full! transition-all duration-300 cursor-pointer ${
+                className={`h-1.5 w-1.5 rounded-full! transition-all duration-300 cursor-pointer ${
                   i === photoIdx
                     ? "scale-110 bg-cream"
                     : "bg-cream/45 hover:bg-cream/80"
@@ -144,12 +144,13 @@ function VenueHeroSlider({
       </div>
 
       <div className="relative z-10">
-        <div className="max-w-[1300px]  mx-auto px-5 sm:px-6 md:px-12 py-3 md:py-8">
+        <div className="max-w-[1300px]  mx-auto px-5 sm:px-6 md:px-12 py-1 md:py-2">
           <a
             href={backHref}
-            className="inline-flex items-center text-[11px] uppercase tracking-[0.25em] text-brand hover:text-gold transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-brand hover:text-gold transition-colors whitespace-nowrap"
           >
-            {backLabel}
+            <span aria-hidden="true" className="inline-flex items-center justify-center leading-none rtl:rotate-180">←</span>
+            <span className="leading-none">{backLabel}</span>
           </a>
         </div>
       </div>
@@ -205,7 +206,7 @@ export default function VenueDetailPage() {
         />
 
         {/* ============ ABOUT + FACTS RIBBON ============ */}
-        <section className="w-full py-14 sm:py-18 md:py-24 bg-cream rounded-none">
+        <section className="w-full pt-2 sm:pt-3 md:pt-4 pb-14 sm:pb-18 md:pb-24 bg-cream rounded-none">
           <div className="max-w-[1100px] mx-auto px-5 sm:px-6 md:px-12">
             <Reveal variant="down">
               <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10">

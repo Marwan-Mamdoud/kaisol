@@ -36,10 +36,10 @@ export default function ExploreCard({ img, title, desc, href }: ExploreCardProps
           href={href}
           className="inline-flex items-center gap-2 text-brand hover:text-gold transition-colors"
         >
-          <span className="text-[11px] uppercase tracking-[0.2em]">
+          <span className="text-[11px] uppercase tracking-[0.2em] leading-none">
             Explore
           </span>
-          <span aria-hidden="true">→</span>
+          <span aria-hidden="true" className="inline-flex items-center justify-center leading-none rtl:rotate-180">→</span>
         </a>
       </div>
     </article>
