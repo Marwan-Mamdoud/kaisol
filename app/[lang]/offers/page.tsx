@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import Header from "../components/Header";
@@ -64,9 +65,20 @@ const DISCOVER_ITEMS = [
   },
 ];
 
+const PERKS_IMAGES = ["/offers-new/perks-1.jpg", "/offers-new/perks-2.png"];
+
 export default function OffersPage() {
   const t = useTranslations("Offers");
   const locale = useLocale();
+  const [perksIdx, setPerksIdx] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(
+      () => setPerksIdx((i) => (i + 1) % PERKS_IMAGES.length),
+      5000
+    );
+    return () => clearInterval(id);
+  }, []);
 
   return (
     <>
@@ -171,24 +183,24 @@ export default function OffersPage() {
                 </ul>
               </div>
 
-              <div className="md:col-span-5 flex flex-col gap-4 md:h-full">
-                <div className="relative aspect-square md:aspect-auto md:flex-1 overflow-hidden bg-cream">
-                  <Image
-                    src="/offers-new/perks-1.jpg"
-                    alt="Exclusive perks for your stay"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 42vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="relative aspect-square md:aspect-auto md:flex-1 overflow-hidden bg-cream">
-                  <Image
-                    src="/offers-new/perks-2.png"
-                    alt="Exclusive perks for your stay"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 42vw"
-                    className="object-cover"
-                  />
+              <div className="md:col-span-5">
+                <div className="relative aspect-square md:aspect-auto md:h-full overflow-hidden bg-cream">
+                  {PERKS_IMAGES.map((src, i) => (
+                    <div
+                      key={src}
+                      className="absolute inset-0 transition-opacity duration-1000 ease-in-out"
+                      style={{ opacity: i === perksIdx ? 1 : 0 }}
+                      aria-hidden={i !== perksIdx}
+                    >
+                      <Image
+                        src={src}
+                        alt="Exclusive perks for your stay"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 42vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

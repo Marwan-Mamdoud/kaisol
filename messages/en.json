@@ -760,51 +760,23 @@
   },
   "Events": {
     "hero": {
-      "eyebrow": "Events & Meetings",
-      "titleA": "KaiSol Romance",
-      "titleB": "Conference",
-      "subtitle": "A spacious, uniquely designed venue for any occasion — from formal conferences to forums and seminars.",
-      "cta": "Plan Your Event"
+      "title": "Events & Celebrations"
     },
-    "intro": {
-      "overline": "MEETINGS & EVENTS",
-      "heading": "Any Occasion, One Address",
-      "text": "KaiSol offers the Conference Pre-Function Area to accommodate any occasion or gathering you may require. Spaciously and uniquely designed to host everything from formal business conferences and target-achievement celebrations to forums and seminars.",
-      "spec1label": "Flexible Space",
-      "spec1title": "Pre-Function Area",
-      "spec1desc": "A spacious area that adapts to gatherings of every kind and size.",
-      "spec2label": "Sahl Hasheesh",
-      "spec2title": "Red Sea Setting",
-      "spec2desc": "Business with a sea view — formal occasions in a resort atmosphere.",
-      "cta": "Call to Plan"
-    },
-    "occasions": {
-      "overline": "OCCASIONS",
-      "heading": "Made for the Moment",
-      "items": [
-        {
-          "title": "Business Conferences",
-          "desc": "Formal conferences in a spacious, unique hall."
-        },
-        {
-          "title": "Target Celebrations",
-          "desc": "Celebrate achievements in style with your team."
-        },
-        {
-          "title": "Forums",
-          "desc": "Room for ideas, voices and exchange."
-        },
-        {
-          "title": "Seminars",
-          "desc": "Learn, present and connect with ease."
-        }
-      ]
-    },
-    "gallery": {
-      "overline": "THE VENUE",
-      "heading": "Conference in Frames",
-      "sub": "Spaciously and uniquely designed — take a look inside the hall."
-    }
+    "sections": [
+      {
+        "title": "Curated Special Occasions",
+        "body": "KaiSol Romance features a spacious event space designed for any celebration, from weddings, engagements and anniversaries to milestones and cocktail parties. Our dedicated events team is on hand to make every occasion truly special."
+      },
+      {
+        "title": "Weddings",
+        "body": "Love is in the air with KaiSol's spectacular wedding celebrations. Say “I do” with your feet in the sand and the serene sea as your backdrop. Sparkling waters and golden sunsets create a truly special atmosphere. We bring your dream beach wedding to life, ensuring your special day is seamless and one of a kind."
+      },
+      {
+        "title": "Your Dream Honeymoon Awaits",
+        "body": "Enjoy exclusive newlywed perks with our romantic honeymoon package, set in a tranquil Sahl Hasheesh sanctuary with sweeping Red Sea views and the best snorkeling and diving nearby.",
+        "cta": "VIEW DETAILS"
+      }
+    ]
   },
   "Accommodation": {
     "hero": {

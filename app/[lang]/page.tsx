@@ -20,12 +20,13 @@ const IMG = {
   essenceMain: "/home-page-images/see-from-out-side.png",
   essenceInset: "/home-page-images/main-pool.png",
   dining: "/home-page-images/dining.png",
-  honeymoon: "/site-images/honeymall.png",
+  honeymoon: "/home-page-images/honeymoon-new.jpg",
 };
 const TESTIMONIAL_IMAGES = [
-  "/gallary/photo-03.png",
-  "/gallary/photo-14.png",
-  "/gallary/photo-20.png",
+  "/home-page-images/romance-1.jpg",
+  "/home-page-images/romance-2.jpg",
+  "/home-page-images/romance-3.jpg",
+  "/home-page-images/romance-4.jpg",
 ];
 
 /* Client / award imagery for the marquee band */
@@ -455,7 +456,7 @@ export default function HomePage() {
   useEffect(() => {
     const id = setInterval(
       () => setTestimonialIdx((i) => (i + 1) % TESTIMONIAL_IMAGES.length),
-      8000,
+      5000,
     );
     return () => clearInterval(id);
   }, []);
@@ -767,7 +768,7 @@ export default function HomePage() {
             <VenueSlider venues={restaurants} startIndex={0} borderless />
 
             {/* Bars */}
-            <Reveal variant="right" className="mt-16 md:mt-24">
+            <Reveal variant="right" className="mt-12 md:mt-16">
               <h2 className="font-maginia font-normal text-2xl md:text-3xl text-gold mb-5 md:mb-6 text-center">
                 {diningT("bars.overline")}
               </h2>
@@ -788,7 +789,7 @@ export default function HomePage() {
                     alt="KaiSol honeymoon experience"
                     strength={36}
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="luxe-img-zoom relative w-full aspect-[4/5] max-h-[560px] lg:max-h-none bg-cream border border-gold rounded-none"
+                    className="luxe-img-zoom relative w-full aspect-[4/5] max-h-[560px] lg:max-h-none bg-cream rounded-none"
                   />
                 </Reveal>
               </div>

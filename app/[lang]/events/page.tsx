@@ -1,36 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Partners from "../components/Partners";
 import Reveal from "../components/Reveal";
 
-const RESERVE_TEL = "tel:+201273299991";
-const GALLERY = [
-  "/event/image.png",
-  "/event/image-2.png",
-  "/event/image-3.png",
-  "/event/image-4.png",
-  "/event/image-5.png",
-  "/event/image-6.png",
-];
-
-const OCC_ICONS = [
-  "M4 8h16v11a1 1 0 01-1 1H5a1 1 0 01-1-1V8zM8 8V5h8v3",
-  "M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5L12 3z",
-  "M4 5h16v10H8l-4 4V5zM8 10h8M8 13h5",
-  "M12 4L2 9l10 5 10-5-10-5zM6 11.5V16M18 11.5V16M9 16.5h6",
+const EVENT_SECTIONS = [
+  { key: "curated", image: "/events-new/curated.webp", cta: false },
+  { key: "weddings", image: "/events-new/weddings.png", cta: false },
+  { key: "honeymoon", image: "/events-new/honeymoon.jpg", cta: true },
 ];
 
 export default function EventsPage() {
   const t = useTranslations("Events");
   const locale = useLocale();
-  const items = t.raw("occasions.items") as { title: string; desc: string }[];
-  const [eventPhotoIdx, setEventPhotoIdx] = useState(0);
-  const EVENT_INTRO_IMAGES = ["/event/image-2.png", "/event/image-3.png"];
+
   return (
     <>
       <Header />
@@ -39,227 +25,70 @@ export default function EventsPage() {
         <section className="relative w-full min-h-[62vh] md:min-h-[68vh] flex flex-col justify-end overflow-hidden bg-cream rounded-none hero-glow">
           <div className="absolute inset-0">
             <Image
-              src="/heroes/events-hero.jpg"
-              alt="KaiSol Romance Conference hall"
+              src="/events-new/hero.jpg"
+              alt=""
               fill
               priority
               sizes="100vw"
               className="object-cover anim-hero-bg"
             />
           </div>
-          <div className="relative z-10 hero-copy max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pb-12 md:pb-16 pt-32">
+          <div className="relative z-10 max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pb-12 md:pb-16 pt-32">
             <h1
               className="anim-hero-rise uppercase text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-cream leading-[1.02]"
               style={{ animationDelay: "200ms" }}
             >
-              <span className="font-heading font-light">{t("hero.titleA")}</span>{" "}
-              <span className="font-maginia">{t("hero.titleB")}</span>
+              <span className="font-maginia">{t("hero.title")}</span>
             </h1>
-            <p
-              className="anim-hero-rise text-sm sm:text-base md:text-lg text-cream max-w-2xl mx-auto font-light mt-5 leading-relaxed"
-              style={{ animationDelay: "350ms" }}
-            >
-              {t("hero.subtitle")}
-            </p>
-            {/* <div className="anim-hero-rise mt-8" style={{ animationDelay: "500ms" }}>
-              <a
-                href={RESERVE_TEL}
-                className="luxe-btn luxe-shimmer inline-flex items-center justify-center gap-3 bg-gold hover:bg-gold-hover text-cream text-xs uppercase tracking-[0.25em] px-10 py-4 rounded-none"
-              >
-                <span>{t("hero.cta")}</span>
-              </a>
-            </div> */}
           </div>
         </section>
 
-        {/* ============ INTRO / VENUE ============ */}
-        <section className="w-full py-16 sm:py-24 md:py-28 lg:py-36 bg-cream rounded-none overflow-hidden">
-          <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-24 items-center">
-              <div className="lg:col-span-6 flex flex-col space-y-6 md:space-y-8">
-                <Reveal variant="up" delay={150}>
-                  <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight tracking-tight">
-                    {t("intro.heading")}
-                  </h2>
-                </Reveal>
-                <Reveal variant="left" delay={300}>
-                  <p className="text-brand text-[15px] sm:text-base md:text-lg font-light leading-relaxed">
-                    {t("intro.text")}
-                  </p>
-                </Reveal>
-              </div>
-
-              <div className="lg:col-span-6 relative mt-6 lg:mt-0">
-                <Reveal variant="right" delay={200} y={40}>
-                  <div className="relative w-full aspect-[4/5] max-h-[560px] lg:max-h-none bg-cream rounded-none overflow-hidden border border-gold">
+        {/* ============ EVENT SECTIONS ============ */}
+        <section className="w-full py-16 sm:py-20 md:py-28 bg-cream rounded-none overflow-hidden">
+          <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 flex flex-col gap-16 md:gap-24">
+            {EVENT_SECTIONS.map((section, i) => {
+              const flip = i % 2 === 1;
+              return (
+                <Reveal key={section.key} variant={flip ? "right" : "left"}>
+                  <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-center">
                     <div
-                      className="flex flex-nowrap h-full w-[200%] transition-transform duration-700 ease-out"
-                      style={{
-                        transform: `translateX(${locale === "ar" ? eventPhotoIdx * (100 / 2) : -(eventPhotoIdx * (100 / 2))}%)`,
-                      }}
+                      className={`lg:col-span-6 ${flip ? "lg:order-2" : "lg:order-1"}`}
                     >
-                      {EVENT_INTRO_IMAGES.map((src) => (
-                        <div key={src} className="flex-shrink-0 h-full w-1/2 relative">
-                          <Image
-                            src={src}
-                            alt="KaiSol conference hall"
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 50vw"
-                            className="object-cover rounded-none"
-                          />
-                        </div>
-                      ))}
-                    </div>
-                    {/* navigation balls */}
-                    <div className="absolute bottom-4 end-4 flex gap-1.5 z-10">
-                      {EVENT_INTRO_IMAGES.map((_, i) => (
-                        <button
-                          key={i}
-                          type="button"
-                          aria-label={`Photo ${i + 1}`}
-                          onClick={() => setEventPhotoIdx(i)}
-                          className={`!h-2 !w-2 !min-w-0 !rounded-full shrink-0 appearance-none border-0 p-0 transition-all duration-300 cursor-pointer ${
-                            i === eventPhotoIdx ? "bg-gold scale-125" : "bg-gold/50 hover:bg-gold"
-                          }`}
+                      <div className="relative w-full aspect-[4/3] overflow-hidden bg-cream">
+                        <Image
+                          src={section.image}
+                          alt=""
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          className="object-cover"
                         />
-                      ))}
+                      </div>
                     </div>
-                  </div>
-                </Reveal>
-              </div>
-            </div>
-          </div>
-        </section>
 
-        {/* ============ OCCASIONS ============ */}
-        <section className="w-full hidden py-16 sm:py-20 md:py-28 bg-cream border-y border-gold rounded-none overflow-hidden">
-          <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
-            <Reveal variant="down">
-              <div className="text-center max-w-2xl mx-auto mb-10 md:mb-14">
-                <div className="flex items-center justify-center gap-3 mb-3">
-                  <span className="w-8 h-px bg-gold" />
-                  <span className="text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">
-                    {t("occasions.overline")}
-                  </span>
-                  <span className="w-8 h-px bg-gold" />
-                </div>
-                <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight">
-                  {t("occasions.heading")}
-                </h2>
-              </div>
-            </Reveal>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-7">
-              {items.map((item, i) => (
-                <Reveal
-                  key={item.title}
-                  variant={["left", "up", "up", "right"][i] as "left" | "up" | "right"}
-                  delay={i * 130}
-                >
-                  <div className="luxe-card bg-cream border border-gold hover:border-gold p-6 md:p-7 h-full rounded-none group text-center">
-                    <span className="w-12 h-12 mx-auto flex items-center justify-center bg-cream text-gold group-hover:bg-gold group-hover:text-gold transition-all duration-500 mb-5">
-                      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={OCC_ICONS[i % OCC_ICONS.length]} />
-                      </svg>
-                    </span>
-                    <h3 className="font-heading uppercase text-xl md:text-2xl text-brand font-normal mb-2 group-hover:text-gold transition-colors duration-300">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-brand leading-relaxed font-light">
-                      {item.desc}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ============ GALLERY ============ */}
-        <section className="w-full hidden py-16 sm:py-20 md:py-28 bg-cream rounded-none overflow-hidden">
-          <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
-            <Reveal variant="left">
-              <div className="max-w-xl mb-10 md:mb-14">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">
-                    {t("gallery.overline")}
-                  </span>
-                  <span className="w-8 h-px bg-gold" />
-                </div>
-                <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight">
-                  {t("gallery.heading")}
-                </h2>
-                <p className="text-sm sm:text-base text-brand font-light mt-3">
-                  {t("gallery.sub")}
-                </p>
-              </div>
-            </Reveal>
-            {/* Editorial collage */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5">
-              {/* Feature */}
-              <Reveal variant="left" className="lg:col-span-7" delay={100}>
-                <div className="luxe-img-zoom group relative h-[320px] sm:h-[420px] md:h-[540px] lg:h-[600px] bg-cream border border-gold hover:border-gold rounded-none overflow-hidden transition-colors duration-500">
-                  <Image
-                    src={GALLERY[0]}
-                    alt="KaiSol conference hall — grand view"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 60vw"
-                    className="object-cover rounded-none group-hover:scale-105 transition-transform duration-1000"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand/30 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
-                  <span className="absolute top-4 start-4 bg-brand backdrop-blur-sm text-gold px-3 py-1 text-[10px] tracking-[0.25em] font-medium border border-gold rounded-none">
-                    01
-                  </span>
-                  <span className="absolute bottom-4 start-5 font-heading italic font-light text-brand text-lg md:text-xl opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-500">
-                    {t("gallery.heading")}
-                  </span>
-                </div>
-              </Reveal>
-              {/* Stacked pair */}
-              <div className="lg:col-span-5 grid grid-rows-2 gap-4 md:gap-5 lg:h-[600px]">
-                {[GALLERY[1], GALLERY[2]].map((src, k) => (
-                  <Reveal key={src} variant="right" delay={200 + k * 150} className="h-full">
-                    <div className="luxe-img-zoom group relative h-[240px] sm:h-[280px] lg:h-full bg-cream border border-gold hover:border-gold rounded-none overflow-hidden transition-colors duration-500">
-                      <Image
-                        src={src}
-                        alt={`KaiSol conference hall — photo ${k + 2}`}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 40vw"
-                        className="object-cover rounded-none group-hover:scale-105 transition-transform duration-1000"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-brand/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                      <span className="absolute top-3 start-3 bg-brand backdrop-blur-sm text-gold px-2.5 py-1 text-[10px] tracking-[0.25em] font-medium border border-gold rounded-none">
-                        {String(k + 2).padStart(2, "0")}
-                      </span>
+                    <div
+                      className={`lg:col-span-6 flex flex-col ${flip ? "lg:order-1" : "lg:order-2"}`}
+                    >
+                      <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-tight">
+                        {t(`sections.${i}.title`)}
+                      </h2>
+                      <p className="font-body font-extralight text-[15px] sm:text-base md:text-lg text-brand leading-relaxed mt-5 md:mt-7">
+                        {t(`sections.${i}.body`)}
+                      </p>
+                      {section.cta && (
+                        <div className="mt-7 md:mt-9">
+                          <a
+                            href={`/${locale}/offers`}
+                            className="luxe-btn inline-flex items-center justify-center bg-gold hover:bg-gold-hover text-cream font-body font-extralight text-xs uppercase tracking-[0.22em] px-9 py-4 rounded-none"
+                          >
+                            {t(`sections.${i}.cta`)}
+                          </a>
+                        </div>
+                      )}
                     </div>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
-            {/* Bottom trio */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 md:gap-5 mt-4 md:mt-5">
-              {[GALLERY[3], GALLERY[4], GALLERY[5]].map((src, k) => (
-                <Reveal
-                  key={src}
-                  variant={["left", "up", "right"][k] as "left" | "up" | "right"}
-                  delay={k * 150}
-                  className={k === 0 ? "lg:col-span-5" : k === 1 ? "lg:col-span-4" : "lg:col-span-3 sm:col-span-2"}
-                >
-                  <div className="luxe-img-zoom group relative h-[240px] md:h-[280px] bg-cream border border-gold hover:border-gold rounded-none overflow-hidden transition-colors duration-500">
-                    <Image
-                      src={src}
-                      alt={`KaiSol conference hall — photo ${k + 4}`}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover rounded-none group-hover:scale-105 transition-transform duration-1000"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-brand/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    <span className="absolute top-3 start-3 bg-brand backdrop-blur-sm text-gold px-2.5 py-1 text-[10px] tracking-[0.25em] font-medium border border-gold rounded-none">
-                      {String(k + 4).padStart(2, "0")}
-                    </span>
-                  </div>
+                  </article>
                 </Reveal>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </section>
 

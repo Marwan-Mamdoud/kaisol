@@ -412,6 +412,31 @@ img.luxe-img-zoom:hover {
   opacity: 0.45;
 }
 
+
+/* ---------- Wellness spa auto-scroll carousel ---------- */
+@keyframes spa-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.spa-marquee-track {
+  animation: spa-marquee 60s linear infinite;
+}
+
+.spa-carousel:hover .spa-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spa-marquee-track {
+    animation: none;
+  }
+}
+
 /* Decorative sustainability bars — draw in when the parent reveal lands */
 @keyframes bar-grow {
   0% {
