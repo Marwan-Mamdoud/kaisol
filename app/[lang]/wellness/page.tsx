@@ -31,7 +31,7 @@ const CATEGORY_IMAGES = [
   "/wellness/spa-rituals.jpg",
 ];
 
-function TailoredSlider() {
+function TailoredSlider({ fullHeight = false }: { fullHeight?: boolean }) {
   const len = TAILORED_IMAGES.length;
   const [idx, setIdx] = useState(0);
 
@@ -41,7 +41,7 @@ function TailoredSlider() {
   }, [len]);
 
   return (
-    <div className="relative w-full aspect-[4/3] bg-cream overflow-hidden">
+    <div className={`relative w-full bg-cream overflow-hidden ${fullHeight ? "h-full min-h-[320px]" : "aspect-[4/3]"}`}>
       <div className="absolute inset-0 grid">
         {TAILORED_IMAGES.map((src, i) => (
           <div
@@ -55,7 +55,7 @@ function TailoredSlider() {
               alt=""
               fill
               sizes="(max-width: 1024px) 100vw, 58vw"
-              className="object-cover rounded-none"
+              className={`object-cover ${i == 0 ? "object-bottom":" "} rounded-none`}
             />
           </div>
         ))}
@@ -178,24 +178,37 @@ export default function WellnessPage() {
         </section>
 
         {/* ============ WELLNESS TAILORED TO YOU ============ */}
-        <section className="relative w-full overflow-hidden bg-gold/15 py-16 sm:py-20 md:py-24">
-          <div className="mx-auto max-w-[1300px] px-5 sm:px-6 md:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-center">
-              <Reveal variant="left" className="lg:col-span-5">
-                <div>
-                  <h2 className="font-maginia text-3xl font-normal uppercase leading-[1.12] text-brand sm:text-4xl md:text-5xl">
-                    {t("spa.heading")}
-                  </h2>
-                  <p className="mt-5 md:mt-7 text-sm leading-7 text-brand sm:text-base sm:leading-8 font-light">
-                    {t("spa.description")}
-                  </p>
-                </div>
-              </Reveal>
+        <section className="grid grid-cols-1 lg:grid-cols-12 items-stretch bg-gold/15 rounded-none overflow-hidden">
+          <div className="lg:col-span-5 px-6 sm:px-10 md:px-14 lg:px-12 xl:px-16 py-16 md:py-24 flex flex-col justify-start gap-10 md:gap-14">
+            <Reveal variant="left">
+              <div className="flex flex-col gap-4">
+                <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal leading-[1.12] text-brand">
+                  {t("spa.heading")}
+                </h2>
+                <p className="font-body font-extralight text-sm leading-7 text-brand sm:text-base sm:leading-8 max-w-md">
+                  {t("spa.description")}
+                </p>
+              </div>
+            </Reveal>
 
-              <Reveal variant="right" className="lg:col-span-7" y={40}>
-                <TailoredSlider />
-              </Reveal>
-            </div>
+            <Reveal variant="up" delay={150}>
+              <div className="grid grid-cols-2 gap-x-8 md:gap-x-10">
+                {(t.raw("spa.services") as string[]).map((label) => (
+                  <div
+                    key={label}
+                    className="py-2.5 border-b border-gold/50"
+                  >
+                    <span className="font-body font-extralight text-sm md:text-[15px] text-brand">
+                      {label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-7 relative min-h-[420px] sm:min-h-[520px] lg:min-h-[720px]">
+            <TailoredSlider fullHeight />
           </div>
         </section>
 

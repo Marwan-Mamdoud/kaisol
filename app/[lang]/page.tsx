@@ -30,7 +30,18 @@ const TESTIMONIAL_IMAGES = [
 ];
 
 /* Client / award imagery for the marquee band */
-const CLIENT_LOGOS = ["/Award.jpg", "/Award2.jpg"];
+const CLIENT_LOGOS = [
+  "/awards/award-1.png",
+  "/awards/award-2.png",
+  "/awards/award-3.jpg",
+  "/awards/award-4.jpg",
+  "/awards/award-5.jpg",
+  "/awards/award-6.png",
+  "/awards/award-7.png",
+  "/awards/award-8.png",
+  "/awards/award-9.png",
+  "/awards/award-10.png",
+];
 
 const BOOKING_URL = "https://bookings.kaisolhotels.com/105902";
 
@@ -658,57 +669,43 @@ export default function HomePage() {
         </section>
 
         {/* ============ ESSENCE / INTRO ============ */}
-        <section className="w-full py-12 sm:py-16 md:py-20 lg:py-24 bg-gold/15 rounded-none overflow-hidden">
-          <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 xl:gap-24 items-center">
-              <div className="lg:col-span-5 flex flex-col space-y-5 md:space-y-6">
-                <Reveal variant="down">
-                  <div className="flex items-center gap-4">
-                    <span className="text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">
-                      {t("essence.overline")}
-                    </span>
-                  </div>
-                </Reveal>
-                <Reveal variant="up" delay={150}>
-                  <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-[1.12] md:leading-[1.08] tracking-tight">
+        <section className="relative w-full overflow-hidden bg-gold/15 py-16 sm:py-20 md:py-24">
+          <div className="mx-auto max-w-[1300px] px-5 sm:px-6 md:px-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-center">
+              <Reveal variant="left" className="lg:col-span-5">
+                <div>
+                  <h2 className="font-maginia text-3xl font-normal uppercase leading-[1.12] text-brand sm:text-4xl md:text-5xl">
                     {t("essence.heading")}
                   </h2>
-                </Reveal>
-                <Reveal variant="up" delay={280}>
-                  <p className="text-brand text-[15px] sm:text-base md:text-lg font-light leading-relaxed">
+                  <p className="mt-5 md:mt-7 text-sm leading-7 text-brand sm:text-base sm:leading-8 font-light">
                     {t("essence.p1")}
                   </p>
-                </Reveal>
-              </div>
+                </div>
+              </Reveal>
 
-              <div className="lg:col-span-7 relative mt-6 lg:mt-0">
-                <Reveal variant="up" delay={200} y={40}>
-                  <div className="relative w-full aspect-[4/3] lg:aspect-[16/10] bg-cream rounded-none overflow-hidden">
-                    {TESTIMONIAL_IMAGES.map((src, i) => {
-                      const isActive = i === testimonialIdx % TESTIMONIAL_IMAGES.length;
-                      return (
-                        <div
-                          key={src}
-                          aria-hidden={!isActive}
-                          className={`absolute inset-0 transition-[opacity,transform] duration-1000 ease-out motion-reduce:transition-none ${
-                            isActive
-                              ? "opacity-100 translate-y-0 z-10"
-                              : "opacity-0 translate-y-1 z-0 pointer-events-none"
-                          }`}
-                        >
-                          <Image
-                            src={src}
-                            alt="KaiSol Romance Resort testimonial"
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 58vw"
-                            className="object-cover rounded-none"
-                          />
-                        </div>
-                      );
-                    })}
-                  </div>
-                </Reveal>
-              </div>
+              <Reveal variant="right" className="lg:col-span-7" y={40}>
+                <div className="relative w-full aspect-[4/3] bg-cream rounded-none overflow-hidden">
+                  {TESTIMONIAL_IMAGES.map((src, i) => {
+                    const isActive = i === testimonialIdx % TESTIMONIAL_IMAGES.length;
+                    return (
+                      <div
+                        key={src}
+                        aria-hidden={!isActive}
+                        className="absolute inset-0 transition-opacity duration-1000 ease-in-out motion-reduce:transition-none"
+                        style={{ opacity: isActive ? 1 : 0 }}
+                      >
+                        <Image
+                          src={src}
+                          alt="KaiSol Romance Resort testimonial"
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 58vw"
+                          className="object-cover rounded-none"
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -842,20 +839,31 @@ export default function HomePage() {
                 {t("reviews.a1")}
               </h2>
             </Reveal>
-            <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10">
-              {CLIENT_LOGOS.map((src) => (
-                <Reveal key={src} variant="fade">
-                  <div className="relative w-[320px] sm:w-[300px] md:w-[300px] aspect-[3/2] shrink-0 rounded-none p-4 md:p-6">
-                    <Image
-                      src={src}
-                      alt="KaiSol Romance Resort award"
-                      fill
-                      sizes="(max-width: 640px) 150px, (max-width: 1024px) 180px, 220px"
-                      className="object-contain p-2 md:p-3 rounded-none"
-                    />
+            <div className="relative w-full overflow-hidden">
+              <div className="awards-marquee-track flex w-max items-center">
+                {[0, 1].map((group) => (
+                  <div
+                    key={group}
+                    aria-hidden={group === 1 || undefined}
+                    className="flex items-center gap-10 md:gap-16 pe-10 md:pe-16"
+                  >
+                    {CLIENT_LOGOS.map((src) => (
+                      <div
+                        key={`${group}-${src}`}
+                        className="relative h-20 md:h-24 w-32 md:w-40 shrink-0"
+                      >
+                        <Image
+                          src={src}
+                          alt="KaiSol Romance Resort award"
+                          fill
+                          sizes="(max-width: 768px) 128px, 160px"
+                          className="object-contain"
+                        />
+                      </div>
+                    ))}
                   </div>
-                </Reveal>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </section>

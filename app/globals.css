@@ -431,8 +431,13 @@ img.luxe-img-zoom:hover {
   animation-play-state: paused;
 }
 
+.awards-marquee-track {
+  animation: spa-marquee 45s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .spa-marquee-track {
+  .spa-marquee-track,
+  .awards-marquee-track {
     animation: none;
   }
 }

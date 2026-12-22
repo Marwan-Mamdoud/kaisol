@@ -41,7 +41,7 @@ const TERMS_COL_2 = [
   "No check-in will take place for any child.",
   "Room service is not included in meal plans.",
   "Missing meals are not refundable or chargeable.",
-  "The above rates are valid for the Egyptian and foreign residents only.",
+  "The above rates are valid for Egyptians only.",
 ];
 
 const DISCOVER_ITEMS = [
@@ -111,7 +111,7 @@ export default function OffersPage() {
         <section className="w-full py-16 sm:py-20 md:py-28 bg-cream rounded-none overflow-hidden">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-stretch">
-              <div className="md:col-span-6 grid grid-cols-2 gap-4 h-full">
+              <div className="md:col-span-6 grid grid-cols-2 gap-4 h-full min-h-[420px] md:min-h-[540px]">
                 <div className="relative aspect-[2/3] md:aspect-auto md:h-full overflow-hidden bg-cream">
                   <Image
                     src="/offers-new/honeymoon-left.png"
@@ -132,18 +132,20 @@ export default function OffersPage() {
                 </div>
               </div>
 
-              <div className="md:col-span-6 flex flex-col items-start gap-5 md:pl-8">
-                <span className="text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">
-                  Honeymoon Haven
-                </span>
-                <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-5xl font-light text-brand leading-tight">
-                  Your Dream Honeymoon
-                  <br />
-                  Is Now A Reality
-                </h2>
-                <p className="text-[15px] sm:text-base md:text-lg text-brand font-light leading-relaxed">
-                  From exotic views to romantic candlelight dinners, experience your dream romantic honeymoon haven and create memories that you will cherish for a lifetime while enjoying a world of unmatched luxury, serenity and exclusivity.
-                </p>
+              <div className="md:col-span-6 flex flex-col items-start justify-center gap-5 md:pl-8 h-full">
+                <div className="flex flex-col items-start gap-5">
+                  <span className="text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">
+                    Honeymoon Haven
+                  </span>
+                  <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-[40px] font-light text-brand leading-tight">
+                    Your Dream Honeymoon
+                    <br />
+                    Is Now A Reality
+                  </h2>
+                  <p className="text-[15px] sm:text-base md:text-lg text-brand font-light leading-relaxed">
+                    Experience your dream honeymoon haven, from exotic views to romantic candlelight dinners, and create memories that you will cherish for a lifetime while enjoying a world of unmatched luxury, serenity and exclusivity.
+                  </p>
+                </div>
                 <div className="pt-2">
                   <a
                     href={BOOKING_URL}
@@ -168,9 +170,9 @@ export default function OffersPage() {
                   Honeymoon Special Benefits
                 </span>
                 <h2 className="font-maginia font-normal uppercase text-3xl sm:text-4xl md:text-5xl text-brand leading-tight">
-                  Exclusive Perks for
+                  Exclusive Perks
                   <br />
-                  Your Stay
+                  For Your Stay
                 </h2>
                 <ul className="flex flex-col gap-2 list-disc pl-5 text-brand">
                   {HONEYMOON_BENEFITS.map((b) => (

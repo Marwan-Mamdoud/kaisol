@@ -7,12 +7,6 @@ import Footer from "../components/Footer";
 import Partners from "../components/Partners";
 import Reveal from "../components/Reveal";
 
-const EVENT_SECTIONS = [
-  { key: "curated", image: "/events-new/curated.webp", cta: false },
-  { key: "weddings", image: "/events-new/weddings.png", cta: false },
-  { key: "honeymoon", image: "/events-new/honeymoon.jpg", cta: true },
-];
-
 export default function EventsPage() {
   const t = useTranslations("Events");
   const locale = useLocale();
@@ -22,7 +16,7 @@ export default function EventsPage() {
       <Header />
       <main className="w-full bg-cream overflow-x-clip">
         {/* ============ HERO ============ */}
-        <section className="relative w-full min-h-[62vh] md:min-h-[68vh] flex flex-col justify-end overflow-hidden bg-cream rounded-none hero-glow">
+        <section className="relative w-full min-h-[62vh] md:min-h-[68vh] flex flex-col justify-center overflow-hidden bg-cream rounded-none hero-glow">
           <div className="absolute inset-0">
             <Image
               src="/events-new/hero.jpg"
@@ -33,9 +27,9 @@ export default function EventsPage() {
               className="object-cover anim-hero-bg"
             />
           </div>
-          <div className="relative z-10 max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pb-12 md:pb-16 pt-32">
+          <div className="relative z-10 max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pt-24 md:pt-28 pb-12">
             <h1
-              className="anim-hero-rise uppercase text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-cream leading-[1.02]"
+              className="anim-hero-rise uppercase text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-cream leading-[1.02]"
               style={{ animationDelay: "200ms" }}
             >
               <span className="font-maginia">{t("hero.title")}</span>
@@ -46,49 +40,86 @@ export default function EventsPage() {
         {/* ============ EVENT SECTIONS ============ */}
         <section className="w-full py-16 sm:py-20 md:py-28 bg-cream rounded-none overflow-hidden">
           <div className="max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 flex flex-col gap-16 md:gap-24">
-            {EVENT_SECTIONS.map((section, i) => {
-              const flip = i % 2 === 1;
-              return (
-                <Reveal key={section.key} variant={flip ? "right" : "left"}>
-                  <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-center">
-                    <div
-                      className={`lg:col-span-6 ${flip ? "lg:order-2" : "lg:order-1"}`}
-                    >
-                      <div className="relative w-full aspect-[4/3] overflow-hidden bg-cream">
-                        <Image
-                          src={section.image}
-                          alt=""
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 50vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    </div>
+            {/* Section 1: text left, image right */}
+            <Reveal variant="left">
+              <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-center">
+                <div className="lg:col-span-6">
+                  <h2 className="font-maginia uppercase text-2xl sm:text-3xl md:text-4xl font-normal text-brand leading-tight">
+                    {t("sections.0.title")}
+                  </h2>
+                  <p className="font-body font-extralight text-sm sm:text-[15px] md:text-base text-brand leading-relaxed mt-5 md:mt-7">
+                    {t("sections.0.body")}
+                  </p>
+                </div>
+                <div className="lg:col-span-6">
+                  <div className="relative w-full aspect-[4/3] overflow-hidden bg-cream">
+                    <Image
+                      src="/events-new/curated.webp"
+                      alt=""
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+              </article>
+            </Reveal>
 
-                    <div
-                      className={`lg:col-span-6 flex flex-col ${flip ? "lg:order-1" : "lg:order-2"}`}
+            {/* Section 2: full width, header + description right, image below full width */}
+            <Reveal variant="up">
+              <article className="w-full">
+                <div className="me-auto max-w-full text-start">
+                  <h2 className="font-maginia uppercase text-2xl sm:text-3xl md:text-4xl font-normal text-brand leading-tight">
+                    {t("sections.1.title")}
+                  </h2>
+                  <p className="font-body font-extralight text-sm sm:text-[15px] md:text-base text-brand leading-relaxed mt-5 md:mt-7">
+                    {t("sections.1.body")}
+                  </p>
+                </div>
+                <div className="relative w-full aspect-[4/3] sm:aspect-[16/9] mt-8 md:mt-10 overflow-hidden bg-cream">
+                  <Image
+                    src="/events-new/weddings.png"
+                    alt=""
+                    fill
+                    sizes="100vw"
+                    className="object-cover"
+                  />
+                </div>
+              </article>
+            </Reveal>
+
+            {/* Section 3: image left, content right */}
+            <Reveal variant="right">
+              <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-center">
+                <div className="lg:col-span-6">
+                  <div className="relative w-full aspect-[4/3] overflow-hidden bg-cream">
+                    <Image
+                      src="/events-new/honeymoon.jpg"
+                      alt=""
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+                <div className="lg:col-span-6">
+                  <h2 className="font-maginia uppercase text-2xl sm:text-3xl md:text-4xl font-normal text-brand leading-tight">
+                    {t("sections.2.title")}
+                  </h2>
+                  <p className="font-body font-extralight text-sm sm:text-[15px] md:text-base text-brand leading-relaxed mt-5 md:mt-7">
+                    {t("sections.2.body")}
+                  </p>
+                  <div className="mt-7 md:mt-9">
+                    <a
+                      href={`/${locale}/offers`}
+                      className="luxe-btn inline-flex items-center justify-center bg-gold hover:bg-gold-hover text-cream font-body font-extralight text-xs uppercase tracking-[0.22em] px-9 py-4 rounded-none"
                     >
-                      <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-tight">
-                        {t(`sections.${i}.title`)}
-                      </h2>
-                      <p className="font-body font-extralight text-[15px] sm:text-base md:text-lg text-brand leading-relaxed mt-5 md:mt-7">
-                        {t(`sections.${i}.body`)}
-                      </p>
-                      {section.cta && (
-                        <div className="mt-7 md:mt-9">
-                          <a
-                            href={`/${locale}/offers`}
-                            className="luxe-btn inline-flex items-center justify-center bg-gold hover:bg-gold-hover text-cream font-body font-extralight text-xs uppercase tracking-[0.22em] px-9 py-4 rounded-none"
-                          >
-                            {t(`sections.${i}.cta`)}
-                          </a>
-                        </div>
-                      )}
-                    </div>
-                  </article>
-                </Reveal>
-              );
-            })}
+                      {t("sections.2.cta")}
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
           </div>
         </section>
 

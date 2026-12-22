@@ -560,6 +560,16 @@
             "Peaceful Journey"
           ]
         }
+      ],
+      "services": [
+        "Spa",
+        "Sauna",
+        "Hammam Rituals",
+        "Jacuzzi",
+        "Massage",
+        "Hair & Beauty Salon",
+        "Facials",
+        "Gym"
       ]
     },
     "salon": {
@@ -764,15 +774,15 @@
     },
     "sections": [
       {
-        "title": "Curated Special Occasions",
-        "body": "KaiSol Romance features a spacious event space designed for any celebration, from weddings, engagements and anniversaries to milestones and cocktail parties. Our dedicated events team is on hand to make every occasion truly special."
+        "title": "MADE FOR EVERY OCCASION",
+        "body": "KaiSol Romance features a spacious ballroom for weddings, engagements, anniversaries, milestone celebrations and cocktail parties. Our dedicated events team is on hand to make yours special."
       },
       {
-        "title": "Weddings",
+        "title": "WEDDINGS",
         "body": "Love is in the air with KaiSol's spectacular wedding celebrations. Say “I do” with your feet in the sand and the serene sea as your backdrop. Sparkling waters and golden sunsets create a truly special atmosphere. We bring your dream beach wedding to life, ensuring your special day is seamless and one of a kind."
       },
       {
-        "title": "Your Dream Honeymoon Awaits",
+        "title": "YOUR DREAM HONEYMOON AWAITS",
         "body": "Enjoy exclusive newlywed perks with our romantic honeymoon package, set in a tranquil Sahl Hasheesh sanctuary with sweeping Red Sea views and the best snorkeling and diving nearby.",
         "cta": "VIEW DETAILS"
       }
