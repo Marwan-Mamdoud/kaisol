@@ -238,7 +238,7 @@ export default function WellnessPage() {
                 <h3 className="font-maginia uppercase text-2xl md:text-3xl text-brand leading-tight">
                   {t("salon.heading")}
                 </h3>
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-cream mt-5">
+                <div className="relative w-full aspect-[4/3] overflow-hidden bg-cream mt-5">
                   <Image
                     src="/wellness/Hair&BeautySalon.jpeg"
                     alt=""
@@ -258,7 +258,7 @@ export default function WellnessPage() {
                 <h3 className="font-maginia uppercase text-2xl md:text-3xl text-brand leading-tight">
                   {t("gym.heading")}
                 </h3>
-                <div className="relative w-full aspect-[4/3] overflow-hidden bg-cream mt-5">
+                <div className="relative w-full aspect-[1/1] overflow-hidden bg-cream mt-5">
                   <Image
                     src="/wellness/gym.jpg"
                     alt=""

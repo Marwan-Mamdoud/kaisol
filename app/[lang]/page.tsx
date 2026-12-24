@@ -24,7 +24,7 @@ const IMG = {
 };
 const TESTIMONIAL_IMAGES = [
   "/home-page-images/romance-1.jpg",
-  "/home-page-images/romance-5.jpg",
+  "/home-page-images/romance-5.JPG",
   "/home-page-images/romance-3.jpg",
   "/home-page-images/romance-4.jpg",
 ];
@@ -44,7 +44,7 @@ const CLIENT_LOGOS: {
   // Booking.com wide wordmark (3:1) — wide box, no scale needed in the new crop
   { src: "/newAwards/Awards/Booking.png", box: "w-44 md:w-60 h-20 md:h-24" },
   // White text on transparency — inverted (hue-preserved) so words show without a dark tile
-  { src: "/newAwards/PHOTO-2025-01-26-13-38-26-new.png", box: "w-[45px] md:w-[54px] h-20 md:h-24", dark: true },
+  { src: "/newAwards/PHOTO-2025-01-26-13-38-26-new.png", box: "w-[50px] md:w-[65px] h-24 md:h-32", dark: true },
   { src: "/newAwards/Professional-Printed-Award-TRA-2025-new.png", box: "w-36 md:w-44 h-20 md:h-24 ", dark:true },
   // Tripadvisor 2026 badge + text fills its frame
   { src: "/awards/award-7.png", box: "w-[69px] md:w-[83px] h-20 md:h-24" },
