@@ -253,7 +253,7 @@ export default function WellnessPage() {
               </article>
             </Reveal>
 
-            <Reveal variant="right" className="md:col-span-6 md:pt-16 lg:pt-20">
+            <Reveal variant="right" className="md:col-span-6 md:pt-10 lg:pt-12">
               <article className="group">
                 <h3 className="font-maginia uppercase text-2xl md:text-3xl text-brand leading-tight">
                   {t("gym.heading")}
