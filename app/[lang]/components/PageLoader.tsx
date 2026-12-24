@@ -50,7 +50,7 @@ export default function PageLoader() {
           width={277}
           height={216}
           priority
-          className="h-16 md:h-20 w-auto object-contain brightness-0"
+          className="h-24 md:h-32 w-auto object-contain brightness-0"
         />
       </div>
     </div>

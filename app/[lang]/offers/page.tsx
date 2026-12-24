@@ -137,7 +137,7 @@ export default function OffersPage() {
                   <span className="text-[11px] md:text-xs uppercase tracking-[0.25em] md:tracking-[0.3em] text-gold font-semibold">
                     Honeymoon Haven
                   </span>
-                  <h2 className="font-heading uppercase text-3xl sm:text-4xl md:text-[40px] font-light text-brand leading-tight">
+                  <h2 className="font-maginia font-normal uppercase text-3xl sm:text-4xl md:text-[40px] text-brand leading-tight">
                     Your Dream Honeymoon
                     <br />
                     Is Now A Reality

@@ -192,11 +192,11 @@ export default function WellnessPage() {
             </Reveal>
 
             <Reveal variant="up" delay={150}>
-              <div className="grid grid-cols-2 gap-x-8 md:gap-x-10">
+              <div className="grid grid-cols-2 gap-x-0">
                 {(t.raw("spa.services") as string[]).map((label) => (
                   <div
                     key={label}
-                    className="py-2.5 border-b border-gold/50"
+                    className="pt-2 pb-1 border-b border-white odd:pe-4 even:ps-4"
                   >
                     <span className="font-body font-extralight text-sm md:text-[15px] text-brand">
                       {label}
@@ -233,18 +233,18 @@ export default function WellnessPage() {
         {/* ============ SALON + GYM ============ */}
         <section className="w-full py-16 sm:py-20 md:py-24 bg-gold/15 rounded-none overflow-hidden">
           <div className="max-w-[1400px] mx-auto px-5 sm:px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-10 items-start">
-            <Reveal variant="left" className="md:col-span-7">
+            <Reveal variant="left" className="md:col-span-6">
               <article className="group">
                 <h3 className="font-maginia uppercase text-2xl md:text-3xl text-brand leading-tight">
                   {t("salon.heading")}
                 </h3>
-                <div className="relative w-full aspect-[3/2] overflow-hidden bg-cream mt-5">
+                <div className="relative w-full aspect-[16/10] overflow-hidden bg-cream mt-5">
                   <Image
-                    src="/wellness/salon.jpg"
+                    src="/wellness/Hair&BeautySalon.jpeg"
                     alt=""
                     fill
-                    sizes="(max-width: 768px) 100vw, 58vw"
-                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-bottom transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
                   />
                 </div>
                 <p className="mt-4 text-sm text-brand font-light leading-relaxed">
@@ -253,17 +253,17 @@ export default function WellnessPage() {
               </article>
             </Reveal>
 
-            <Reveal variant="right" className="md:col-span-5 md:pt-40 lg:pt-56">
+            <Reveal variant="right" className="md:col-span-6 md:pt-16 lg:pt-20">
               <article className="group">
                 <h3 className="font-maginia uppercase text-2xl md:text-3xl text-brand leading-tight">
                   {t("gym.heading")}
                 </h3>
-                <div className="relative w-full aspect-[16/10] overflow-hidden bg-cream mt-5">
+                <div className="relative w-full aspect-[4/3] overflow-hidden bg-cream mt-5">
                   <Image
                     src="/wellness/gym.jpg"
                     alt=""
                     fill
-                    sizes="(max-width: 768px) 100vw, 42vw"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
                   />
                 </div>

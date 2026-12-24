@@ -17,7 +17,7 @@ export default function EventsPage() {
       <main className="w-full bg-cream overflow-x-clip">
         {/* ============ HERO ============ */}
         <section className="relative w-full min-h-[62vh] md:min-h-[68vh] flex flex-col justify-center overflow-hidden bg-cream rounded-none hero-glow">
-          <div className="absolute inset-0">
+          <div className="absolute inset-0 scale-[1.2]">
             <Image
               src="/events-new/hero.jpg"
               alt=""
@@ -58,7 +58,7 @@ export default function EventsPage() {
                       alt=""
                       fill
                       sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover"
+                      className="object-cover scale-[1.2]"
                     />
                   </div>
                 </div>
@@ -92,7 +92,7 @@ export default function EventsPage() {
             <Reveal variant="right">
               <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-center">
                 <div className="lg:col-span-6">
-                  <div className="relative w-full aspect-[4/3] overflow-hidden bg-cream">
+                  <div className="relative w-full aspect-[6/5] lg:aspect-[7/6] overflow-hidden bg-cream">
                     <Image
                       src="/events-new/honeymoon.jpg"
                       alt=""

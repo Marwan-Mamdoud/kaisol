@@ -24,23 +24,36 @@ const IMG = {
 };
 const TESTIMONIAL_IMAGES = [
   "/home-page-images/romance-1.jpg",
-  "/home-page-images/romance-2.jpg",
+  "/home-page-images/romance-21.jpg",
   "/home-page-images/romance-3.jpg",
   "/home-page-images/romance-4.jpg",
 ];
 
 /* Client / award imagery for the marquee band */
-const CLIENT_LOGOS = [
-  "/awards/award-1.png",
-  "/awards/award-2.png",
-  "/awards/award-3.jpg",
-  "/awards/award-4.jpg",
-  "/awards/award-5.jpg",
-  "/awards/award-6.png",
-  "/awards/award-7.png",
-  "/awards/award-8.png",
-  "/awards/award-9.png",
-  "/awards/award-10.png",
+const CLIENT_LOGOS: {
+  src: string;
+  box: string;
+  scale?: string;
+  dark?: boolean;
+}[] = [
+  // TUI badges fill their frame
+  { src: "/awards/award-1.png", box: "w-20 md:w-24 h-20 md:h-24" },
+  { src: "/awards/award-2.png", box: "w-20 md:w-24 h-20 md:h-24" },
+  // Tripadvisor green badge fills its frame
+  { src: "/newAwards/IMG-5486-new.png", box: "w-[85px] md:w-[95px] h-32 md:h-32" },
+  // Booking.com wordmark sits in a thin band — scale up and widen the box
+  { src: "/newAwards/IMG-8589-new.png", box: "w-40 md:w-52 h-20 md:h-24", scale: "scale-[1.6] md:scale-[1.75]" },
+  // White text on transparency — inverted (hue-preserved) so words show without a dark tile
+  { src: "/newAwards/PHOTO-2025-01-26-13-38-26-new.png", box: "w-20 md:w-20 h-34 md:h-34 ", dark:true },
+  { src: "/newAwards/Professional-Printed-Award-TRA-2025-new.png", box: "w-36 md:w-44 h-20 md:h-24 ", dark:true },
+  // Tripadvisor 2026 badge + text fills its frame
+  { src: "/awards/award-7.png", box: "w-[69px] md:w-[83px] h-20 md:h-24" },
+  // Tripadvisor 2025 has transparent margins — slight scale-up
+  { src: "/awards/award-8.png", box: "w-20 md:w-24 h-20 md:h-24", scale: "scale-[1.2]" },
+  // Travellers' Choice 2023 has large transparent margins — scale up
+  { src: "/newAwards/Tripadvisor Travellers’ Choice 2023 ￼-Photoroom.png", box: "w-16 md:w-20 h-20 md:h-24", scale: "scale-[1.35]" },
+  // NatGeo Luxury logo is centered with big margins — scale up
+  { src: "/awards/award-10.png", box: "w-36 md:w-44 h-20 md:h-24", scale: "scale-[1.9]" },
 ];
 
 const BOOKING_URL = "https://bookings.kaisolhotels.com/105902";
@@ -798,7 +811,7 @@ export default function HomePage() {
                         {t("honeymoon.overline")}
                       </span>
                     </div>
-                    <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-tight whitespace-pre-line">
+                    <h2 className="font-maginia uppercase text-[22px] sm:text-3xl md:text-4xl xl:text-5xl font-normal text-brand leading-tight whitespace-pre">
                       {t("honeymoon.heading")}
                     </h2>
                   </div>
@@ -847,17 +860,17 @@ export default function HomePage() {
                     aria-hidden={group === 1 || undefined}
                     className="flex items-center gap-10 md:gap-16 pe-10 md:pe-16"
                   >
-                    {CLIENT_LOGOS.map((src) => (
+                    {CLIENT_LOGOS.map((logo) => (
                       <div
-                        key={`${group}-${src}`}
-                        className="relative h-20 md:h-24 w-32 md:w-40 shrink-0"
+                        key={`${group}-${logo.src}`}
+                        className={`relative shrink-0 overflow-hidden ${logo.box}`}
                       >
                         <Image
-                          src={src}
+                          src={logo.src}
                           alt="KaiSol Romance Resort award"
                           fill
-                          sizes="(max-width: 768px) 128px, 160px"
-                          className="object-contain"
+                          sizes="(max-width: 768px) 160px, 220px"
+                          className={`object-contain ${logo.scale ?? ""} ${logo.dark ? "[filter:invert(1)_hue-rotate(180deg)]" : ""}`}
                         />
                       </div>
                     ))}
