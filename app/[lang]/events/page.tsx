@@ -17,7 +17,7 @@ export default function EventsPage() {
       <main className="w-full bg-cream overflow-x-clip">
         {/* ============ HERO ============ */}
         <section className="relative w-full min-h-[62vh] md:min-h-[68vh] flex flex-col justify-center overflow-hidden bg-cream rounded-none hero-glow">
-          <div className="absolute inset-0 scale-[1.2]">
+          <div className="absolute inset-0 scale-[1.65]">
             <Image
               src="/events-new/hero.jpg"
               alt=""
@@ -29,7 +29,7 @@ export default function EventsPage() {
           </div>
           <div className="relative z-10 max-w-[1300px] mx-auto px-5 sm:px-6 md:px-12 w-full text-center pt-24 md:pt-28 pb-12">
             <h1
-              className="anim-hero-rise uppercase text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-normal text-cream leading-[1.02]"
+              className="anim-hero-rise uppercase text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal text-cream leading-[1.02]"
               style={{ animationDelay: "200ms" }}
             >
               <span className="font-maginia">{t("hero.title")}</span>
@@ -44,10 +44,10 @@ export default function EventsPage() {
             <Reveal variant="left">
               <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-14 items-center">
                 <div className="lg:col-span-6">
-                  <h2 className="font-maginia uppercase text-2xl sm:text-3xl md:text-4xl font-normal text-brand leading-tight">
+                  <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-tight">
                     {t("sections.0.title")}
                   </h2>
-                  <p className="font-body font-extralight text-sm sm:text-[15px] md:text-base text-brand leading-relaxed mt-5 md:mt-7">
+                  <p className="font-body font-extralight text-[15px] sm:text-base md:text-lg text-brand leading-relaxed mt-5 md:mt-7">
                     {t("sections.0.body")}
                   </p>
                 </div>
@@ -69,10 +69,10 @@ export default function EventsPage() {
             <Reveal variant="up">
               <article className="w-full">
                 <div className="me-auto max-w-full text-start">
-                  <h2 className="font-maginia uppercase text-2xl sm:text-3xl md:text-4xl font-normal text-brand leading-tight">
+                  <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-tight">
                     {t("sections.1.title")}
                   </h2>
-                  <p className="font-body font-extralight text-sm sm:text-[15px] md:text-base text-brand leading-relaxed mt-5 md:mt-7">
+                  <p className="font-body font-extralight text-[15px] sm:text-base md:text-lg text-brand leading-relaxed mt-5 md:mt-7">
                     {t("sections.1.body")}
                   </p>
                 </div>
@@ -103,10 +103,10 @@ export default function EventsPage() {
                   </div>
                 </div>
                 <div className="lg:col-span-6">
-                  <h2 className="font-maginia uppercase text-2xl sm:text-3xl md:text-4xl font-normal text-brand leading-tight">
+                  <h2 className="font-maginia uppercase text-3xl sm:text-4xl md:text-5xl font-normal text-brand leading-tight">
                     {t("sections.2.title")}
                   </h2>
-                  <p className="font-body font-extralight text-sm sm:text-[15px] md:text-base text-brand leading-relaxed mt-5 md:mt-7">
+                  <p className="font-body font-extralight text-[15px] sm:text-base md:text-lg text-brand leading-relaxed mt-5 md:mt-7">
                     {t("sections.2.body")}
                   </p>
                   <div className="mt-7 md:mt-9">

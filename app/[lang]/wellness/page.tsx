@@ -97,7 +97,7 @@ function SpaCarousel({ categories }: { categories: Category[] }) {
                 <ul className="max-h-full overflow-y-auto no-scrollbar flex flex-wrap justify-center gap-x-3 gap-y-2 text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-cream drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">
                   {c.treatments.map((tr) => (
                     <li key={tr} className="flex items-center gap-1.5">
-                      <span aria-hidden="true" className="w-1 h-1 shrink-0 bg-gold" />
+                      <span aria-hidden="true" className="w-1 h-1 shrink-0 bg-cream" />
                       {tr}
                     </li>
                   ))}
@@ -236,29 +236,9 @@ export default function WellnessPage() {
             <Reveal variant="left" className="md:col-span-6">
               <article className="group">
                 <h3 className="font-maginia uppercase text-2xl md:text-3xl text-brand leading-tight">
-                  {t("salon.heading")}
-                </h3>
-                <div className="relative w-full aspect-[4/3] overflow-hidden bg-cream mt-5">
-                  <Image
-                    src="/wellness/Hair&BeautySalon.jpeg"
-                    alt=""
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover object-bottom transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
-                  />
-                </div>
-                <p className="mt-4 text-sm text-brand font-light leading-relaxed">
-                  {t("salon.description")}
-                </p>
-              </article>
-            </Reveal>
-
-            <Reveal variant="right" className="md:col-span-6 md:pt-10 lg:pt-12">
-              <article className="group">
-                <h3 className="font-maginia uppercase text-2xl md:text-3xl text-brand leading-tight">
                   {t("gym.heading")}
                 </h3>
-                <div className="relative w-full aspect-[1/1] overflow-hidden bg-cream mt-5">
+                <div className="relative w-full aspect-[4/3] overflow-hidden bg-cream mt-5">
                   <Image
                     src="/wellness/gym.jpg"
                     alt=""
@@ -269,6 +249,26 @@ export default function WellnessPage() {
                 </div>
                 <p className="mt-4 text-sm text-brand font-light leading-relaxed">
                   {t("gym.description")}
+                </p>
+              </article>
+            </Reveal>
+
+            <Reveal variant="right" className="md:col-span-6 md:pt-3 lg:pt-32">
+              <article className="group">
+                <h3 className="font-maginia uppercase text-2xl md:text-3xl text-brand leading-tight">
+                  {t("salon.heading")}
+                </h3>
+                <div className="relative w-full aspect-[5/3] overflow-hidden bg-cream mt-5">
+                  <Image
+                    src="/wellness/Hair&BeautySalon.jpeg"
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-bottom transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+                <p className="mt-4 text-sm text-brand font-light leading-relaxed">
+                  {t("salon.description")}
                 </p>
               </article>
             </Reveal>
